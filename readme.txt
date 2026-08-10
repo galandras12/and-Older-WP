@@ -4,7 +4,7 @@ Tags: woocommerce, restaurant, food ordering, floating cart, ajax add to cart
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,9 @@ Igen, az `and_order_wp_floating_cart_active` szűrővel.
 
 == Changelog ==
 
+= 1.1.3 =
+* Javítva: az 1.1.1 után a blokk termékgombokról eltűnt a „Kosárba teszem" felirat, mert a szerveroldali jelölésben a felirat spanje üres, és azt az Interactivity API töltötte fel. A plugin mostantól a data-wp-context JSON-ból menti ki és írja be a feliratot.
+
 = 1.1.2 =
 * Javítva: az „Üres kosár" blokk „Browse store" gombja a gyári /shop útvonalra mutatott a boltoldal tényleges állandó hivatkozása helyett. Új kapcsoló: Üres kosár „Browse store" linkjének javítása.
 
@@ -81,6 +84,9 @@ Igen, az `and_order_wp_floating_cart_active` szűrővel.
 * Első kiadás.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Visszahozza a blokk termékgombok „Kosárba teszem" feliratát, ami az 1.1.1-ben eltűnt.
 
 = 1.1.2 =
 Javítja az üres kosár „Browse store" gombját, ami a gyári /shop útvonalra mutatott.

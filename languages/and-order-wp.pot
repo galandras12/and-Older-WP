@@ -38,7 +38,7 @@ msgstr ""
 msgid "A kosarad még üres."
 msgstr ""
 
-#: includes/class-and-order-wp-ajax-cart.php:257 includes/class-and-order-wp-floating-cart.php:382 includes/class-and-order-wp-floating-cart.php:436
+#: includes/class-and-order-wp-ajax-cart.php:353 includes/class-and-order-wp-floating-cart.php:382 includes/class-and-order-wp-floating-cart.php:436
 msgid "A kosár nem érhető el."
 msgstr ""
 
@@ -58,11 +58,11 @@ msgstr ""
 msgid "A panel a jobb oldali pozícióknál jobbról, a bal oldaliaknál balról csúszik be."
 msgstr ""
 
-#: includes/class-and-order-wp-ajax-cart.php:273
+#: includes/class-and-order-wp-ajax-cart.php:369
 msgid "A termék nem található."
 msgstr ""
 
-#: includes/class-and-order-wp-ajax-cart.php:299
+#: includes/class-and-order-wp-ajax-cart.php:395
 msgid "A terméket nem sikerült a kosárba tenni."
 msgstr ""
 
@@ -294,6 +294,10 @@ msgstr ""
 
 #: includes/class-and-order-wp-admin.php:407
 msgid "Kosár-fragmentek kényszerítése"
+msgstr ""
+
+#: includes/class-and-order-wp-ajax-cart.php:276
+msgid "Kosárba teszem"
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:275

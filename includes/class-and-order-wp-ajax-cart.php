@@ -190,6 +190,12 @@ class And_Order_WP_Ajax_Cart
             return $block_content;
         }
 
+        // 0. A gomb feliratának kimentése, MIELŐTT az attribútumokat eltávolítjuk.
+        //    A szerver által küldött jelölésben a feliratot tartalmazó span üres:
+        //    a szöveget a `data-wp-text="state.addToCartText"` írja be a böngészőben.
+        //    Ha ezt elvennénk pótlás nélkül, felirat nélküli gomb maradna.
+        $label = $this->extract_block_button_label($block_content);
+
         // 1. Az összes Interactivity API attribútum eltávolítása. A `data-wp-context`
         //    értéke HTML-escape-elt JSON, ezért nem tartalmaz nyers idézőjelet.
         $content = preg_replace('/\s+data-wp-[a-zA-Z0-9_.:-]*(?:=(?:"[^"]*"|\'[^\']*\'))?/', '', $block_content);
@@ -197,6 +203,9 @@ class And_Order_WP_Ajax_Cart
         if (null === $content) {
             return $block_content;
         }
+
+        // 1/b. A felirat pótlása, ha a gomb szöveg nélkül maradt.
+        $content = $this->ensure_block_button_label($content, $label);
 
         // 2. A `wc-interactive` osztály eltávolítása, hogy a klasszikus szkript
         //    `:not(.wc-interactive)` szűrője már ne zárja ki a gombot.
@@ -229,6 +238,93 @@ class And_Order_WP_Ajax_Cart
         );
 
         return null === $without_link ? $content : $without_link;
+    }
+
+    /**
+     * A blokk gombjának felirata.
+     *
+     * Elsődlegesen a `data-wp-context` JSON `addToCartText` mezőjéből olvassuk -
+     * ez pontosan az a - már lefordított - szöveg, amit a blokk is kiírna.
+     * Ha nincs meg, a termék saját feliratára, végül egy általános szövegre esünk vissza.
+     *
+     * @param string $block_content A blokk eredeti jelölése.
+     *
+     * @return string Nyers (nem escape-elt) felirat.
+     */
+    private function extract_block_button_label(string $block_content): string
+    {
+        if (preg_match('/\sdata-wp-context=(["\'])(.*?)\1/i', $block_content, $matches)) {
+            $context = json_decode(html_entity_decode($matches[2], ENT_QUOTES, 'UTF-8'), true);
+
+            if (is_array($context) && isset($context['addToCartText']) && is_string($context['addToCartText']) && '' !== trim($context['addToCartText'])) {
+                return $context['addToCartText'];
+            }
+        }
+
+        if (preg_match('/\sdata-product_id=(["\'])(\d+)\1/i', $block_content, $matches)) {
+            $product = function_exists('wc_get_product') ? wc_get_product((int) $matches[2]) : null;
+
+            if ($product instanceof WC_Product) {
+                $text = $product->add_to_cart_text();
+
+                if (is_string($text) && '' !== trim($text)) {
+                    return $text;
+                }
+            }
+        }
+
+        return __('Kosárba teszem', 'and-order-wp');
+    }
+
+    /**
+     * A gomb feliratának pótlása, ha az Interactivity attribútumok nélkül üresen maradt.
+     *
+     * Csak akkor nyúlunk hozzá, ha a gombban tényleg nincs szöveg - így ha egy
+     * WooCommerce verzió szerveroldalon is kiírja a feliratot, nem duplázzuk meg.
+     *
+     * @param string $content A már megtisztított jelölés.
+     * @param string $label   A beírandó felirat.
+     *
+     * @return string
+     */
+    private function ensure_block_button_label(string $content, string $label): string
+    {
+        $result = preg_replace_callback(
+            '#(<button\b[^>]*>)(.*?)(</button>)#is',
+            static function (array $matches) use ($label): string {
+                $inner = $matches[2];
+
+                // Van már látható szöveg a gombban - nincs teendő.
+                if ('' !== trim(wp_strip_all_tags($inner))) {
+                    return $matches[0];
+                }
+
+                $escaped = esc_html($label);
+
+                if (preg_match('#<span\b[^>]*>\s*</span>#i', $inner)) {
+                    // A blokk üres felirat-spanjének kitöltése.
+                    $inner = preg_replace_callback(
+                        '#(<span\b[^>]*>)\s*(</span>)#i',
+                        static function (array $span) use ($escaped): string {
+                            return $span[1] . $escaped . $span[2];
+                        },
+                        $inner,
+                        1
+                    );
+                } elseif ('' === trim($inner)) {
+                    $inner = '<span>' . $escaped . '</span>';
+                } else {
+                    // Van egyéb jelölés (pl. ikon), de nincs szöveg - kiegészítjük.
+                    $inner .= '<span>' . $escaped . '</span>';
+                }
+
+                return $matches[1] . $inner . $matches[3];
+            },
+            $content,
+            1
+        );
+
+        return null === $result ? $content : $result;
     }
 
     /**
