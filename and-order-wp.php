@@ -3,7 +3,7 @@
  * Plugin Name: And Order WP
  * Plugin URI: https://github.com/galandras12/and-Older-WP
  * Description: Modern WooCommerce alapú éttermi rendeléskezelő menükhöz, kategóriákhoz, képekhez, variációkhoz, rendelési összetevőkhöz és lebegő kosárhoz.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: AndrasG + AI
  * Text Domain: and-order-wp
  * Domain Path: /languages
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('AND_ORDER_WP_VERSION', '1.1.0');
+define('AND_ORDER_WP_VERSION', '1.1.1');
 define('AND_ORDER_WP_FILE', __FILE__);
 define('AND_ORDER_WP_PATH', plugin_dir_path(__FILE__));
 define('AND_ORDER_WP_URL', plugin_dir_url(__FILE__));

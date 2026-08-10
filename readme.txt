@@ -4,7 +4,7 @@ Tags: woocommerce, restaurant, food ordering, floating cart, ajax add to cart
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Az And Order WP kizárólag WooCommerce-re épül, és éttermi webshopok napi m
 * Éttermi termékadatok: elkészítési idő, csípősség, allergének, kiemelt ajánlat - a termékoldalon, a listákban, a kosárban és a rendelési tételeken is megjelenítve.
 * Konyhai rendelésösszegzés a rendelés szerkesztő képernyőn, HPOS és klasszikus tárolás mellett egyaránt.
 * Testreszabható lebegő kosár: forma, ikon, gomb- és ikonszín, sarok, tartalom elrendezése.
-* Az áruházi listákon működő AJAX „Kosárba teszem" helyreállítása.
+* Az áruházi listákon működő AJAX „Kosárba teszem" helyreállítása - a klasszikus sablonoknál és a blokk alapú „Termék gomb" blokknál egyaránt.
 
 = Élő bemutató =
 
@@ -41,13 +41,21 @@ Igen. A plugin deklarálja a `custom_order_tables` kompatibilitást, és a konyh
 
 = Miért nem működik az AJAX kosárba tétel az áruház főoldalán? =
 
-A leggyakoribb ok, hogy a sablon vagy egy optimalizáló bővítmény nem tölti be a `wc-add-to-cart` szkriptet, illetve a sablon felülírja a gombot és lemarad az `ajax_add_to_cart` osztály. A plugin Általános fülén lévő két kapcsoló mindkettőt orvosolja, és szükség esetén saját végponttal veszi át a gombok kezelését.
+Két külön okról lehet szó. Klasszikus sablonoknál jellemzően a `wc-add-to-cart` szkript nem töltődik be, vagy a sablon felülírja a gombot és lemarad az `ajax_add_to_cart` osztály. Blokk témáknál a „Termék gomb" blokk az Interactivity API-ra és a Store API-ra épül; ha ezek a script modulok nem futnak le, a gomb kattintásra semmit nem csinál. A plugin Általános fülén lévő kapcsolók mindkét esetet orvosolják, és szükség esetén saját végponttal veszik át a gombok kezelését.
+
+= A blokk gomb elveszíti a saját animációját? =
+
+Igen, a „Blokk termékgombok klasszikus AJAX módban" kapcsoló bekapcsolva lecseréli a blokk „### a kosárban" animációját a klasszikus AJAX viselkedésre. A gomb felirata, az `aria-label` és a téma összes stílusosztálya változatlan marad. Ha az oldaladon a blokk natívan is jól működik, ezt a kapcsolót nyugodtan kikapcsolhatod.
 
 = Elrejthető a lebegő kosár bizonyos oldalakon? =
 
 Igen, az `and_order_wp_floating_cart_active` szűrővel.
 
 == Changelog ==
+
+= 1.1.1 =
+* Javítva: a WooCommerce „Termék gomb" blokk gombja nem tette kosárba a terméket, mert az Interactivity API kezelője nem futott le, a klasszikus szkript pedig szándékosan kihagyja a wc-interactive gombokat. Új kapcsoló: Blokk termékgombok klasszikus AJAX módban.
+* Javítva: a lebegő kosár tartalék kezelője már nem ütközhet az Interactivity API-val.
 
 = 1.1.0 =
 * Javítva: a HPOS kompatibilitási deklaráció soha nem futott le.
@@ -66,6 +74,9 @@ Igen, az `and_order_wp_floating_cart_active` szűrővel.
 * Első kiadás.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Javítja a blokk alapú „Kosárba teszem" gombot, ami blokk témákon nem tette kosárba a terméket.
 
 = 1.1.0 =
 Fontos hibajavítások (HPOS, admin linkek, frontend megjelenítés) és új lebegő kosár funkció.

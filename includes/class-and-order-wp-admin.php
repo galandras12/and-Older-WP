@@ -47,6 +47,7 @@ class And_Order_WP_Admin
     {
         return array(
             'ajax_add_to_cart'     => 'general',
+            'block_add_to_cart'    => 'general',
             'force_cart_fragments' => 'general',
             'show_product_meta'    => 'general',
             'fc_enabled'           => 'floating-cart',
@@ -383,6 +384,13 @@ class And_Order_WP_Admin
                     $settings,
                     __('AJAX „Kosárba teszem” a terméklistákon', 'and-order-wp'),
                     __('Bekapcsolja a WooCommerce AJAX-os kosárba tételét az áruház főoldalán és a kategórialistákon, betölti a szükséges szkripteket, és a hiányzó gombosztályokat is pótolja.', 'and-order-wp')
+                );
+
+                $this->checkbox_row(
+                    'block_add_to_cart',
+                    $settings,
+                    __('Blokk termékgombok klasszikus AJAX módban', 'and-order-wp'),
+                    __('A WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) az Interactivity API-ra és a Store API-ra épül. Ha ezek bármelyike nem töltődik be az oldaladon, a gomb kattintásra egyszerűen nem csinál semmit. Ez a kapcsoló a blokk gombjait a bevált klasszikus AJAX útvonalra állítja át.', 'and-order-wp')
                 );
 
                 $this->checkbox_row(

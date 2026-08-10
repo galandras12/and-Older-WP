@@ -3,7 +3,7 @@
 **And Order WP** egy WooCommerce-re épülő WordPress plugin éttermi rendelések egyszerűsített kezeléséhez.
 
 - Készítő: AndrasG + AI
-- Verzió: 1.1.0
+- Verzió: 1.1.1
 - URL: https://github.com/galandras12/and-Older-WP
 - Licenc: GPL-2.0-or-later
 
@@ -55,11 +55,14 @@ Viselkedés:
 - Minden művelet a WooCommerce `wc-ajax` végpontjain fut, és a natív `woocommerce_add_to_cart_fragments` fragmenteket adja vissza, így a téma fejlécében lévő mini kosár is frissül.
 
 ### AJAX „Kosárba teszem" javítás
-Az áruházi főoldalon és a kategórialistákon gyakran nem működik az AJAX-os kosárba tétel. A plugin három ponton avatkozik be (mind ki-/bekapcsolható az **Általános** fülön):
+Az áruházi főoldalon és a kategórialistákon gyakran nem működik az AJAX-os kosárba tétel. A plugin négy ponton avatkozik be (mind ki-/bekapcsolható az **Általános** fülön):
 
 1. Sorba állítja a `wc-add-to-cart` és `wc-cart-fragments` szkripteket akkor is, ha a WooCommerce beállítás vagy egy optimalizáló bővítmény kihagyná őket.
 2. Pótolja a hiányzó `add_to_cart_button ajax_add_to_cart` osztályokat és a `data-product_id` attribútumot a sablon által felülírt gombokon.
-3. Ha a natív szkript egyáltalán nem érhető el, saját `wc-ajax` végponttal és kliensoldali kezelővel veszi át a gombok kezelését.
+3. **Blokk termékgombok:** a WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) nem a klasszikus szkriptet használja, hanem az Interactivity API-t és a Store API-t — a klasszikus szkript szándékosan ki is hagyja őket (`.add_to_cart_button:not(.wc-interactive)`). Ha ezek a script modulok nem töltődnek be, a gomb kattintásra **semmit nem csinál**. A plugin `render_block` szinten leszedi a blokk Interactivity jelöléseit, így a gomb a bevált klasszikus AJAX útvonalra kerül. A téma osztályai, a felirat, az `aria-label`, a `data-product_id` és a `data-quantity` érintetlen marad.
+4. Ha a natív szkript egyáltalán nem érhető el, saját `wc-ajax` végponttal és kliensoldali kezelővel veszi át a gombok kezelését.
+
+Mind a négy réteg után ugyanaz a `woocommerce_add_to_cart_fragments` frissítés fut le, tehát a lebegő kosár és a téma mini kosara is azonnal frissül.
 
 ## Fájlszerkezet
 
@@ -111,6 +114,10 @@ Az `uninstall.php` törli a plugin beállításait és az éttermi termék metaa
 A globális attribútumokat (méret, köret, szósz, feltét, allergén) **szándékosan meghagyja**, mert a meglévő termékvariációk hivatkoznak rájuk.
 
 ## Changelog
+
+### 1.1.1
+- **Javítva:** a WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) „Kosárba teszem” gombja nem tette kosárba a terméket. A blokk az Interactivity API-ra és a Store API-ra épül; ha ezek a script modulok nem futnak le, a gomb kattintásra semmit nem csinál, és a klasszikus `wc-add-to-cart` szkript sem veszi át, mert az szándékosan kihagyja a `wc-interactive` gombokat. A plugin mostantól `render_block` szinten a klasszikus AJAX útvonalra állítja át ezeket a gombokat. Új kapcsoló: **Blokk termékgombok klasszikus AJAX módban** (alapból be).
+- **Javítva:** a lebegő kosár tartalék kosárba tétel kezelője kihagyja a `wc-interactive` gombokat, így nem ütközik az Interactivity API-val ott, ahol az működik.
 
 ### 1.1.0
 - **Javítva:** a HPOS kompatibilitási deklaráció soha nem futott le (a `before_woocommerce_init` a `plugins_loaded` -1 prioritásán tüzel).

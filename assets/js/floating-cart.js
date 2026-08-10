@@ -280,7 +280,11 @@
 			return;
 		}
 
-		$(document.body).on('click', '.add_to_cart_button.ajax_add_to_cart', function (event) {
+		// A `:not(.wc-interactive)` szűrő a WooCommerce saját szkriptjét követi:
+		// a blokk termékgombokat az Interactivity API kezeli, azokba nem nyúlunk
+		// bele. (Ha a blokk-kompatibilitás be van kapcsolva, a szerver már
+		// levette róluk ezt az osztályt, tehát ide is beleesnek.)
+		$(document.body).on('click', '.add_to_cart_button.ajax_add_to_cart:not(.wc-interactive)', function (event) {
 			var $button = $(this);
 			var productId = $button.attr('data-product_id');
 

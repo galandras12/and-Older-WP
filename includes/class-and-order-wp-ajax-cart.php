@@ -23,6 +23,9 @@ class And_Order_WP_Ajax_Cart
         add_filter('woocommerce_loop_add_to_cart_args', array($this, 'ensure_ajax_class_args'), 20, 2);
         add_filter('woocommerce_loop_add_to_cart_link', array($this, 'ensure_ajax_class_markup'), 20, 3);
 
+        // A blokk alapú „Termék gomb” átállítása a klasszikus AJAX útvonalra.
+        add_filter('render_block_woocommerce/product-button', array($this, 'convert_block_product_button'), 20);
+
         // Saját, mindig elérhető végpont a natív szkript tartalék megoldásaként.
         add_action('wc_ajax_and_order_wp_add_to_cart', array($this, 'ajax_add_to_cart'));
     }
@@ -150,6 +153,82 @@ class And_Order_WP_Ajax_Cart
         );
 
         return null === $patched ? $html : $patched;
+    }
+
+    /**
+     * A WooCommerce „Termék gomb” blokk átállítása a klasszikus AJAX útvonalra.
+     *
+     * A blokk (Termékgyűjtemény, Minden termék) nem a `wc-add-to-cart` szkriptet
+     * használja, hanem az Interactivity API-t (`data-wp-interactive`,
+     * `data-wp-on--click="actions.addCartItem"`) és a Store API-t. A klasszikus
+     * szkript szándékosan ki is hagyja ezeket a gombokat
+     * (`.add_to_cart_button:not(.wc-interactive)`), ezért ha az Interactivity
+     * modulok nem töltődnek be - mert egy gyorsítótárazó vagy optimalizáló
+     * bővítmény összefűzi, késlelteti vagy kihagyja a `type="module"`
+     * szkripteket -, a gomb kattintásra egyszerűen nem csinál semmit.
+     *
+     * A megoldás: eltávolítjuk a blokk Interactivity jelöléseit, így a gomb sima
+     * klasszikus AJAX gombbá válik. Az `add_to_cart_button`, `ajax_add_to_cart`,
+     * `data-product_id` és `data-quantity` már eleve rajta van, tehát a
+     * `wc-add-to-cart` szkript ettől kezdve kezeli - a kosárfragmentekkel
+     * együtt, amiktől a lebegő kosár is frissül.
+     *
+     * @param string $block_content A blokk kirenderelt jelölése.
+     *
+     * @return string
+     */
+    public function convert_block_product_button($block_content): string
+    {
+        $block_content = (string) $block_content;
+
+        if (is_admin() || !And_Order_WP_Settings::is_enabled('block_add_to_cart')) {
+            return $block_content;
+        }
+
+        // Csak akkor nyúlunk hozzá, ha tényleg az interaktív változatról van szó.
+        if (false === strpos($block_content, 'wc-interactive')) {
+            return $block_content;
+        }
+
+        // 1. Az összes Interactivity API attribútum eltávolítása. A `data-wp-context`
+        //    értéke HTML-escape-elt JSON, ezért nem tartalmaz nyers idézőjelet.
+        $content = preg_replace('/\s+data-wp-[a-zA-Z0-9_.:-]*(?:=(?:"[^"]*"|\'[^\']*\'))?/', '', $block_content);
+
+        if (null === $content) {
+            return $block_content;
+        }
+
+        // 2. A `wc-interactive` osztály eltávolítása, hogy a klasszikus szkript
+        //    `:not(.wc-interactive)` szűrője már ne zárja ki a gombot.
+        $stripped = preg_replace_callback(
+            '/\sclass="([^"]*)"/',
+            static function (array $matches): string {
+                $classes = array_filter(
+                    preg_split('/\s+/', trim($matches[1])) ?: array(),
+                    static function ($class) {
+                        return '' !== $class && 'wc-interactive' !== $class;
+                    }
+                );
+
+                return ' class="' . implode(' ', $classes) . '"';
+            },
+            $content
+        );
+
+        if (null !== $stripped) {
+            $content = $stripped;
+        }
+
+        // 3. A blokk saját, tartósan rejtett „Kosár” linkje az Interactivity
+        //    nélkül soha nem jelenne meg. Kivesszük, így a WooCommerce a sikeres
+        //    kosárba tétel után a saját, működő linkjét teszi a gomb mögé.
+        $without_link = preg_replace(
+            '#<span\b[^>]*>\s*<a\b[^>]*\bclass="[^"]*\badded_to_cart\b[^"]*"[^>]*>.*?</a>\s*</span>#is',
+            '',
+            $content
+        );
+
+        return null === $without_link ? $content : $without_link;
     }
 
     /**
