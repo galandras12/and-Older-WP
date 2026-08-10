@@ -1,0 +1,240 @@
+<?php
+/**
+ * Az áruházi terméklistákon működő AJAX „Kosárba teszem" helyreállítása.
+ *
+ * A leggyakoribb hibaokok:
+ *  - a `wc-add-to-cart` / `wc-cart-fragments` szkriptet a sablon vagy egy
+ *    optimalizáló bővítmény nem tölti be,
+ *  - a sablon felülírja a hurok gombját, és lemarad az `ajax_add_to_cart` osztály,
+ *  - a WooCommerce beállításban ki van kapcsolva az AJAX kosárba tétel.
+ *
+ * @package AndOrderWP
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class And_Order_WP_Ajax_Cart
+{
+    public function __construct()
+    {
+        add_action('wp_enqueue_scripts', array($this, 'ensure_cart_scripts'), 20);
+        add_filter('woocommerce_loop_add_to_cart_args', array($this, 'ensure_ajax_class_args'), 20, 2);
+        add_filter('woocommerce_loop_add_to_cart_link', array($this, 'ensure_ajax_class_markup'), 20, 3);
+
+        // Saját, mindig elérhető végpont a natív szkript tartalék megoldásaként.
+        add_action('wc_ajax_and_order_wp_add_to_cart', array($this, 'ajax_add_to_cart'));
+    }
+
+    private function enabled(): bool
+    {
+        return And_Order_WP_Settings::is_enabled('ajax_add_to_cart');
+    }
+
+    /**
+     * A WooCommerce ezeket a szkripteket csak akkor tölti be, ha az
+     * „AJAX kosárba tétel" opció be van kapcsolva. A szkriptek regisztrálása
+     * viszont mindig megtörténik, ezért itt biztonságosan sorba állíthatjuk
+     * őket - a WooCommerce lokalizálója a `wp_print_footer_scripts` hookon
+     * ezek után is megtalálja és felparaméterezi őket.
+     */
+    public function ensure_cart_scripts(): void
+    {
+        if (is_admin()) {
+            return;
+        }
+
+        if ($this->enabled() && wp_script_is('wc-add-to-cart', 'registered')) {
+            wp_enqueue_script('wc-add-to-cart');
+        }
+
+        if (And_Order_WP_Settings::is_enabled('force_cart_fragments') && wp_script_is('wc-cart-fragments', 'registered')) {
+            wp_enqueue_script('wc-cart-fragments');
+        }
+    }
+
+    /**
+     * A hurokgomb argumentumainak kiegészítése az AJAX osztállyal.
+     *
+     * @param array<string,mixed> $args    Gomb argumentumok.
+     * @param WC_Product|mixed    $product Termék.
+     *
+     * @return array<string,mixed>
+     */
+    public function ensure_ajax_class_args($args, $product): array
+    {
+        $args = is_array($args) ? $args : array();
+
+        if (!$this->enabled() || !$this->supports_ajax($product)) {
+            return $args;
+        }
+
+        $classes = isset($args['class']) ? explode(' ', (string) $args['class']) : array();
+
+        foreach (array('add_to_cart_button', 'ajax_add_to_cart') as $required) {
+            if (!in_array($required, $classes, true)) {
+                $classes[] = $required;
+            }
+        }
+
+        $args['class'] = implode(' ', array_filter(array_unique($classes)));
+
+        if (!isset($args['attributes']) || !is_array($args['attributes'])) {
+            $args['attributes'] = array();
+        }
+
+        $args['attributes']['data-product_id']  = $product->get_id();
+        $args['attributes']['data-product_sku'] = $product->get_sku();
+
+        if (!isset($args['attributes']['data-quantity'])) {
+            $args['attributes']['data-quantity'] = isset($args['quantity']) ? $args['quantity'] : 1;
+        }
+
+        return $args;
+    }
+
+    /**
+     * Ha a sablon saját jelölést ad vissza, az `ajax_add_to_cart` osztályt és a
+     * termékazonosítót a kész HTML nyitó `<a>` tagjébe pótoljuk.
+     *
+     * @param string           $html    A gomb jelölése.
+     * @param WC_Product|mixed $product Termék.
+     * @param array            $args    Gomb argumentumok.
+     *
+     * @return string
+     */
+    public function ensure_ajax_class_markup($html, $product, $args = array()): string
+    {
+        $html = (string) $html;
+
+        if (!$this->enabled() || !$this->supports_ajax($product)) {
+            return $html;
+        }
+
+        if (false !== strpos($html, 'ajax_add_to_cart')) {
+            return $html;
+        }
+
+        $product_id = (int) $product->get_id();
+        $quantity   = isset($args['quantity']) ? (string) $args['quantity'] : '1';
+
+        // Csak az első nyitó horgonyt módosítjuk, a tartalmát érintetlenül hagyjuk.
+        $patched = preg_replace_callback(
+            '/<a\b[^>]*>/i',
+            static function (array $matches) use ($product_id, $quantity) {
+                $tag = $matches[0];
+
+                if (preg_match('/\sclass\s*=\s*(["\'])(.*?)\1/i', $tag, $class_match)) {
+                    $tag = str_replace(
+                        $class_match[0],
+                        ' class="' . $class_match[2] . ' add_to_cart_button ajax_add_to_cart"',
+                        $tag
+                    );
+                } else {
+                    $tag = preg_replace('/^<a\b/i', '<a class="add_to_cart_button ajax_add_to_cart"', $tag);
+                }
+
+                if (false === strpos($tag, 'data-product_id')) {
+                    $tag = preg_replace(
+                        '/\s*\/?>$/',
+                        ' data-product_id="' . $product_id . '" data-quantity="' . esc_attr($quantity) . '">',
+                        $tag
+                    );
+                }
+
+                return $tag;
+            },
+            $html,
+            1
+        );
+
+        return null === $patched ? $html : $patched;
+    }
+
+    /**
+     * Alkalmas-e a termék AJAX-os kosárba tételre.
+     *
+     * @param WC_Product|mixed $product Termék.
+     */
+    private function supports_ajax($product): bool
+    {
+        return $product instanceof WC_Product
+            && $product->supports('ajax_add_to_cart')
+            && $product->is_purchasable()
+            && $product->is_in_stock();
+    }
+
+    /**
+     * Tartalék kosárba tétel végpont.
+     *
+     * A `wc-ajax` végpont a `template_redirect` hookon fut, ekkor a WooCommerce
+     * munkamenet és kosár már betöltött - ezért megbízhatóbb, mint egy saját
+     * `admin-ajax.php` kezelő.
+     */
+    public function ajax_add_to_cart(): void
+    {
+        if (!function_exists('WC') || !WC()->cart) {
+            wp_send_json(array('error' => true, 'message' => __('A kosár nem érhető el.', 'and-order-wp')));
+        }
+
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- A WooCommerce natív végpontja sem használ nonce-t: a művelet kizárólag a kérést küldő saját munkamenetét érinti.
+        $product_id   = isset($_POST['product_id']) ? absint(wp_unslash($_POST['product_id'])) : 0;
+        $variation_id = isset($_POST['variation_id']) ? absint(wp_unslash($_POST['variation_id'])) : 0;
+        $quantity     = isset($_POST['quantity']) ? wc_stock_amount(wp_unslash($_POST['quantity'])) : 1;
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+
+        $product_id = apply_filters('woocommerce_add_to_cart_product_id', $product_id);
+        $product    = $product_id ? wc_get_product($product_id) : null;
+
+        if (!$product instanceof WC_Product) {
+            wp_send_json(
+                array(
+                    'error'   => true,
+                    'message' => __('A termék nem található.', 'and-order-wp'),
+                )
+            );
+        }
+
+        $quantity  = $quantity > 0 ? $quantity : 1;
+        $passed    = apply_filters('woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id);
+        $cart_item = false;
+
+        if ($passed) {
+            $cart_item = WC()->cart->add_to_cart($product_id, $quantity, $variation_id);
+        }
+
+        if (!$cart_item) {
+            $notices = function_exists('wc_get_notices') ? wc_get_notices('error') : array();
+            $message = '';
+
+            if (!empty($notices)) {
+                $first   = reset($notices);
+                $message = is_array($first) && isset($first['notice']) ? wp_strip_all_tags($first['notice']) : wp_strip_all_tags((string) $first);
+                wc_clear_notices();
+            }
+
+            wp_send_json(
+                array(
+                    'error'       => true,
+                    'message'     => '' !== $message ? $message : __('A terméket nem sikerült a kosárba tenni.', 'and-order-wp'),
+                    'product_url' => $product->get_permalink(),
+                )
+            );
+        }
+
+        do_action('woocommerce_ajax_added_to_cart', $product_id);
+
+        if ('yes' === get_option('woocommerce_cart_redirect_after_add')) {
+            wc_add_to_cart_message(array($product_id => $quantity), true);
+        }
+
+        wp_send_json(
+            array(
+                'error'     => false,
+                'fragments' => apply_filters('woocommerce_add_to_cart_fragments', array()),
+                'cart_hash' => WC()->cart->get_cart_hash(),
+            )
+        );
+    }
+}

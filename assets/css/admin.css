@@ -1,1 +1,494 @@
-.and-order-wrap{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.and-order-hero{background:linear-gradient(135deg,#171717,#7c2d12);border-radius:28px;color:#fff;margin:24px 20px 24px 0;padding:42px;box-shadow:0 18px 50px rgba(17,24,39,.18)}.and-order-eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#fed7aa;font-weight:700}.and-order-hero h1{color:#fff;font-size:44px;line-height:1;margin:8px 0 12px}.and-order-hero p{font-size:16px;max-width:760px}.and-order-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.and-order-stats,.and-order-grid{display:grid;gap:18px;margin-right:20px}.and-order-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.and-order-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.and-order-card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;box-shadow:0 12px 35px rgba(15,23,42,.07);padding:24px}.and-order-card h2{margin-top:0}.and-order-card a{font-weight:700;text-decoration:none}.and-order-stat{align-items:center;display:flex;gap:16px}.and-order-stat .dashicons{background:#fff7ed;border-radius:16px;color:#ea580c;font-size:30px;height:48px;line-height:48px;text-align:center;width:48px}.and-order-stat strong{display:block;font-size:30px}.and-order-stat p{margin:0;color:#64748b}.and-order-kitchen-box ul{list-style:disc;margin-left:18px}.and-order-inline-summary{background:#fff7ed;border-left:4px solid #ea580c;margin:12px 0;padding:10px 14px}@media (max-width:1100px){.and-order-stats,.and-order-grid{grid-template-columns:1fr 1fr}}@media (max-width:782px){.and-order-stats,.and-order-grid{grid-template-columns:1fr}.and-order-hero{padding:28px}.and-order-hero h1{font-size:34px}}
+/**
+ * And Order WP - admin stílusok.
+ */
+
+.and-order-wrap {
+	font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--and-accent: #ea580c;
+	--and-accent-soft: #fff7ed;
+	--and-border: #e5e7eb;
+	--and-muted: #64748b;
+}
+
+/* ---------------------------------------------------------------- Hero */
+
+.and-order-hero {
+	background: linear-gradient(135deg, #171717, #7c2d12);
+	border-radius: 28px;
+	color: #fff;
+	margin: 24px 20px 24px 0;
+	padding: 42px;
+	box-shadow: 0 18px 50px rgba(17, 24, 39, .18);
+}
+
+.and-order-eyebrow {
+	text-transform: uppercase;
+	letter-spacing: .14em;
+	color: #fed7aa;
+	font-weight: 700;
+	margin: 0;
+}
+
+.and-order-hero h1 {
+	color: #fff;
+	font-size: 44px;
+	line-height: 1;
+	margin: 8px 0 12px;
+}
+
+.and-order-hero p {
+	font-size: 16px;
+	max-width: 760px;
+}
+
+.and-order-actions {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 24px;
+}
+
+/* --------------------------------------------------------------- Cards */
+
+.and-order-stats,
+.and-order-grid {
+	display: grid;
+	gap: 18px;
+	margin-right: 20px;
+}
+
+.and-order-stats {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-bottom: 18px;
+}
+
+.and-order-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.and-order-card {
+	background: #fff;
+	border: 1px solid var(--and-border);
+	border-radius: 22px;
+	box-shadow: 0 12px 35px rgba(15, 23, 42, .07);
+	padding: 24px;
+}
+
+.and-order-card h2 {
+	margin-top: 0;
+}
+
+.and-order-card a {
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.and-order-stat {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+}
+
+.and-order-stat .dashicons {
+	background: var(--and-accent-soft);
+	border-radius: 16px;
+	color: var(--and-accent);
+	font-size: 30px;
+	height: 48px;
+	line-height: 48px;
+	text-align: center;
+	width: 48px;
+}
+
+.and-order-stat strong {
+	display: block;
+	font-size: 30px;
+}
+
+.and-order-stat p {
+	margin: 0;
+	color: var(--and-muted);
+}
+
+/* Belépő animáció - a JS csak a késleltetést és az osztályt adja hozzá. */
+.and-order-card-ready {
+	animation: and-order-card-in .45s cubic-bezier(.22, .68, 0, 1) both;
+}
+
+@keyframes and-order-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.and-order-card-ready {
+		animation: none;
+	}
+}
+
+/* ------------------------------------------------------ Rendelés dobozok */
+
+.and-order-kitchen-box ul {
+	list-style: disc;
+	margin-left: 18px;
+}
+
+.and-order-kitchen-box .and-order-allergens {
+	color: #b45309;
+	display: block;
+	font-size: 12px;
+	font-style: normal;
+}
+
+.and-order-inline-summary {
+	background: var(--and-accent-soft);
+	border-left: 4px solid var(--and-accent);
+	margin: 12px 0;
+	padding: 10px 14px;
+}
+
+.and-order-inline-summary h3 {
+	margin: 0 0 4px;
+}
+
+/* --------------------------------------------------------- Beállítások */
+
+.and-order-settings-title {
+	margin: 20px 0 4px;
+}
+
+.and-order-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	border-bottom: 1px solid var(--and-border);
+	margin: 0 20px 20px 0;
+	padding-bottom: 0;
+}
+
+.and-order-tab {
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: 12px 12px 0 0;
+	color: #334155;
+	font-weight: 600;
+	padding: 12px 18px;
+	text-decoration: none;
+	transform: translateY(1px);
+}
+
+.and-order-tab:hover {
+	background: #f8fafc;
+	color: var(--and-accent);
+}
+
+.and-order-tab.is-active {
+	background: #fff;
+	border-color: var(--and-border);
+	color: var(--and-accent);
+}
+
+.and-order-tab:focus {
+	box-shadow: none;
+	outline: 2px solid var(--and-accent);
+	outline-offset: -2px;
+}
+
+.and-order-panel {
+	margin-right: 20px;
+	max-width: 900px;
+}
+
+.and-order-panel-lead {
+	color: var(--and-muted);
+	margin-top: 0;
+	max-width: 70ch;
+}
+
+.and-order-settings-layout {
+	align-items: start;
+	display: grid;
+	gap: 18px;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	margin-right: 20px;
+}
+
+.and-order-settings-layout .and-order-panel {
+	margin-right: 0;
+	max-width: none;
+}
+
+.and-order-settings .form-table th {
+	padding-left: 0;
+	width: 260px;
+}
+
+/* Kapcsoló */
+
+.and-order-switch {
+	display: inline-block;
+	line-height: 0;
+}
+
+.and-order-switch input {
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	position: absolute;
+	width: 1px;
+}
+
+.and-order-switch-track {
+	background: #cbd5e1;
+	border-radius: 999px;
+	cursor: pointer;
+	display: inline-block;
+	height: 26px;
+	position: relative;
+	transition: background .18s ease;
+	width: 48px;
+}
+
+.and-order-switch-thumb {
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, .3);
+	height: 20px;
+	left: 3px;
+	position: absolute;
+	top: 3px;
+	transition: transform .18s ease;
+	width: 20px;
+}
+
+.and-order-switch input:checked + .and-order-switch-track {
+	background: var(--and-accent);
+}
+
+.and-order-switch input:checked + .and-order-switch-track .and-order-switch-thumb {
+	transform: translateX(22px);
+}
+
+.and-order-switch input:focus-visible + .and-order-switch-track {
+	outline: 2px solid var(--and-accent);
+	outline-offset: 2px;
+}
+
+/* Választógombok */
+
+.and-order-choice-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.and-order-choice {
+	background: #fff;
+	border: 1px solid var(--and-border);
+	border-radius: 12px;
+	cursor: pointer;
+	font-weight: 600;
+	padding: 9px 14px;
+	transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.and-order-choice input {
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	position: absolute;
+	width: 1px;
+}
+
+.and-order-choice:hover {
+	border-color: #fdba74;
+}
+
+.and-order-choice.is-active {
+	background: var(--and-accent-soft);
+	border-color: var(--and-accent);
+	color: #9a3412;
+}
+
+.and-order-choice:focus-within {
+	outline: 2px solid var(--and-accent);
+	outline-offset: 2px;
+}
+
+/* Rendszerállapot */
+
+.and-order-status-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.and-order-status-table th {
+	border-bottom: 1px solid var(--and-border);
+	padding: 10px 12px 10px 0;
+	text-align: left;
+	width: 60%;
+}
+
+.and-order-status-table td {
+	border-bottom: 1px solid var(--and-border);
+	padding: 10px 0;
+}
+
+.and-order-pill {
+	border-radius: 999px;
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 700;
+	padding: 4px 12px;
+}
+
+.and-order-pill.is-ok {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.and-order-pill.is-warn {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+/* Előnézet */
+
+.and-order-preview-card {
+	position: sticky;
+	top: 50px;
+}
+
+.and-order-preview-screen {
+	background: linear-gradient(160deg, #f1f5f9, #e2e8f0);
+	border: 1px solid var(--and-border);
+	border-radius: 16px;
+	height: 210px;
+	overflow: hidden;
+	position: relative;
+}
+
+.and-order-preview-button {
+	align-items: center;
+	border-radius: 50%;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, .25);
+	display: flex;
+	height: 44px;
+	justify-content: center;
+	position: absolute;
+	transition: all .25s ease;
+	width: 44px;
+	z-index: 2;
+}
+
+.and-order-preview[data-shape="square"] .and-order-preview-button {
+	border-radius: 14px;
+}
+
+.and-order-preview-icon {
+	display: none;
+	line-height: 0;
+}
+
+.and-order-preview[data-icon="cart"] .and-order-preview-icon[data-icon="cart"],
+.and-order-preview[data-icon="bag"] .and-order-preview-icon[data-icon="bag"],
+.and-order-preview[data-icon="trolley"] .and-order-preview-icon[data-icon="trolley"] {
+	display: block;
+}
+
+.and-order-preview[data-position^="top"] .and-order-preview-button {
+	top: 14px;
+}
+
+.and-order-preview[data-position^="bottom"] .and-order-preview-button {
+	bottom: 14px;
+}
+
+.and-order-preview[data-position$="left"] .and-order-preview-button {
+	left: 14px;
+}
+
+.and-order-preview[data-position$="right"] .and-order-preview-button {
+	right: 14px;
+}
+
+.and-order-preview-panel {
+	background: rgba(255, 255, 255, .95);
+	border-radius: 10px;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, .12);
+	bottom: 8px;
+	position: absolute;
+	top: 8px;
+	transition: all .25s ease;
+	width: 40%;
+}
+
+.and-order-preview[data-position$="left"] .and-order-preview-panel {
+	left: 8px;
+}
+
+.and-order-preview[data-position$="right"] .and-order-preview-panel {
+	right: 8px;
+}
+
+.and-order-preview[data-layout="grid"] .and-order-preview-panel {
+	background:
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) 8px 10px / calc(50% - 12px) 34px no-repeat,
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) calc(50% + 4px) 10px / calc(50% - 12px) 34px no-repeat,
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) 8px 52px / calc(50% - 12px) 34px no-repeat,
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) calc(50% + 4px) 52px / calc(50% - 12px) 34px no-repeat,
+		rgba(255, 255, 255, .95);
+}
+
+.and-order-preview[data-layout="list"] .and-order-preview-panel {
+	background:
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) 8px 12px / calc(100% - 16px) 10px no-repeat,
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) 8px 30px / calc(100% - 16px) 10px no-repeat,
+		linear-gradient(rgba(226, 232, 240, .95), rgba(226, 232, 240, .95)) 8px 48px / calc(100% - 16px) 10px no-repeat,
+		rgba(255, 255, 255, .95);
+}
+
+/* ---------------------------------------------------------- Reszponzív */
+
+@media (max-width: 1400px) {
+	.and-order-settings-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.and-order-preview-card {
+		position: static;
+	}
+}
+
+@media (max-width: 1100px) {
+	.and-order-stats,
+	.and-order-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 782px) {
+	.and-order-stats,
+	.and-order-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.and-order-hero {
+		padding: 28px;
+	}
+
+	.and-order-hero h1 {
+		font-size: 34px;
+	}
+
+	.and-order-settings .form-table th {
+		width: auto;
+	}
+}
