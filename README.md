@@ -3,7 +3,7 @@
 **And Order WP** egy WooCommerce-re épülő WordPress plugin éttermi rendelések egyszerűsített kezeléséhez.
 
 - Készítő: AndrasG + AI
-- Verzió: 1.1.3
+- Verzió: 1.2.0
 - URL: https://github.com/galandras12/and-Older-WP
 - Licenc: GPL-2.0-or-later
 
@@ -83,8 +83,30 @@ assets/css/admin.css                    Admin stílusok
 assets/css/floating-cart.css            Lebegő kosár stílusok
 assets/js/admin.js                      Admin viselkedés, élő előnézet
 assets/js/floating-cart.js              Lebegő kosár viselkedés
-languages/and-order-wp.pot              Fordítási sablon
+languages/
+  and-order-wp.pot                      Fordítási sablon
+  and-order-wp-{en_US,de_DE,fr_FR,       Kész fordítások (.po forrás + .mo bináris)
+                ro_RO,sk_SK,pl_PL}.po/.mo
 ```
+
+## Nyelvek
+
+A felület forrásnyelve magyar. A plugin kész fordítást szállít az alábbi nyelvekre — mind a 165 szöveg le van fordítva:
+
+| Nyelv | Területi beállítás | Automatikusan lefedett változatok |
+|---|---|---|
+| Angol | `en_US` | `en_GB`, `en_CA`, `en_AU`, `en_NZ`, `en_ZA` |
+| Német | `de_DE` | `de_AT`, `de_CH`, `de_DE_formal`, `de_CH_informal` |
+| Francia | `fr_FR` | `fr_BE`, `fr_CA` |
+| Román | `ro_RO` | — |
+| Szlovák | `sk_SK` | — |
+| Lengyel | `pl_PL` | — |
+
+A WordPress a pontos területi beállítás fájlját keresi, és **nem** esik vissza magától az alapnyelvre. Ezért a plugin egy `load_textdomain_mofile` szűrővel visszavezeti a változatokat (`de_AT` → `de_DE`, `en_GB` → `en_US` stb.), így az osztrák, svájci, belga, kanadai és brit beállítás is fordítva jelenik meg.
+
+A nyelv a WordPress webhelynyelvét követi, az adminban pedig a felhasználó saját profilnyelvét. A bővítmény listaoldali leírása is fordítva jelenik meg.
+
+Az aktiváláskor létrejövő attribútumok (méret, köret, szósz, feltét, allergén) és alapértelmezett értékeik szintén a webhely nyelvén jönnek létre. Az attribútum-slugok szándékosan változatlanok maradnak, hogy a már működő webáruházakban ne keletkezzenek párhuzamos attribútumok.
 
 ## Telepítés
 
@@ -115,6 +137,12 @@ Az `uninstall.php` törli a plugin beállításait és az éttermi termék metaa
 A globális attribútumokat (méret, köret, szósz, feltét, allergén) **szándékosan meghagyja**, mert a meglévő termékvariációk hivatkoznak rájuk.
 
 ## Changelog
+
+### 1.2.0
+- **Új:** teljes fordítás **angol, német, francia, román, szlovák és lengyel** nyelvre — mind a 165 felületi szöveg, a hibaüzenetekkel, a lebegő kosárral, a rendszerállapot fülrel és a bővítmény leírásával együtt.
+- **Új:** nyelvi változatok automatikus visszavezetése az alapnyelvre (`de_AT` → `de_DE`, `en_GB` → `en_US`, `fr_CA` → `fr_FR` …), mert a WordPress ezt magától nem teszi meg.
+- **Új:** az aktiváláskor létrejövő attribútumok és alapértelmezett értékeik a webhely nyelvén jönnek létre.
+- **Javítva:** a WooCommerce hiányát jelző üzenet két külön szövegdarabból állt össze, ami eltérő szórendű nyelveken fordíthatatlan volt; most egyetlen, helyőrzős mondat.
 
 ### 1.1.3
 - **Javítva:** az 1.1.1 után a blokk termékgombokról eltűnt a **„Kosárba teszem"** felirat. A szerver által küldött jelölésben a feliratot tartalmazó `<span>` **üres** — a szöveget a böngészőben a `data-wp-text="state.addToCartText"` írja be. Az Interactivity attribútumok eltávolításakor így felirat nélküli gomb maradt. A plugin mostantól a `data-wp-context` JSON `addToCartText` mezőjéből menti ki a feliratot (visszaesésként a termék saját gombfeliratára), és csak akkor írja be, ha a gomb tényleg üres.

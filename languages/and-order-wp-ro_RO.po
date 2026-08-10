@@ -1,0 +1,676 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: And Order WP 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/galandras12/and-Older-WP/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ro_RO\n"
+"Language-Team: Română\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+"X-Domain: and-order-wp\n"
+
+#. translators: %s: elkészítési idő percben
+#: includes/class-and-order-wp-product-data.php:188
+msgid "%1$d / %2$d létrehozva"
+msgstr "%1$d / %2$d create"
+
+#: includes/class-and-order-wp-admin.php:401
+msgid "%s perc"
+msgstr "%s min"
+
+#: includes/class-and-order-wp-admin.php:394
+msgid "A WooCommerce a Kosár oldal tartalmába beégeti a boltoldal akkori URL-jét. Ha később megváltoztatod a boltoldal állandó hivatkozását, a gomb a régi /shop útvonalra mutat. Ez a kapcsoló futásidőben a tényleges boltoldalra irányítja."
+msgstr "WooCommerce include fix URL-ul paginii magazin în conținutul paginii Coș la momentul creării. Dacă schimbi ulterior legătura permanentă a paginii magazin, butonul rămâne îndreptat spre vechea cale /shop. Această opțiune îl redirecționează la rulare către pagina reală a magazinului."
+
+#: includes/class-and-order-wp-admin.php:487
+msgid "A WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) az Interactivity API-ra és a Store API-ra épül. Ha ezek bármelyike nem töltődik be az oldaladon, a gomb kattintásra egyszerűen nem csinál semmit. Ez a kapcsoló a blokk gombjait a bevált klasszikus AJAX útvonalra állítja át."
+msgstr "Blocul WooCommerce „Buton produs” (Colecție de produse / Toate produsele) se bazează pe Interactivity API și Store API. Dacă vreuna dintre ele nu se încarcă pe site-ul tău, butonul pur și simplu nu face nimic la clic. Această opțiune trece butoanele blocului pe calea AJAX clasică, verificată."
+
+#: includes/class-and-order-wp-floating-cart.php:216
+msgid "A beállítások azonnal frissülnek. A mentés után ugyanígy jelenik meg a frontenden."
+msgstr "Setările se actualizează instantaneu. După salvare, așa va apărea și în site."
+
+#: includes/class-and-order-wp-ajax-cart.php:353 includes/class-and-order-wp-floating-cart.php:382 includes/class-and-order-wp-floating-cart.php:436
+msgid "A kosarad még üres."
+msgstr "Coșul tău este încă gol."
+
+#: includes/class-and-order-wp-admin.php:478
+msgid "A kosár nem érhető el."
+msgstr "Coșul nu este disponibil."
+
+#: includes/class-and-order-wp-floating-cart.php:400 includes/class-and-order-wp-floating-cart.php:421
+msgid "A kosárban lévő tételek darabszámát mutatja a gomb sarkában."
+msgstr "Afișează numărul de produse din coș în colțul butonului."
+
+#: includes/class-and-order-wp-floating-cart.php:89
+msgid "A kosártétel nem található."
+msgstr "Produsul din coș nu a fost găsit."
+
+#: includes/class-and-order-wp-admin.php:471
+msgid "A művelet nem sikerült. Kérjük, próbáld újra."
+msgstr "Operațiunea a eșuat. Te rugăm să încerci din nou."
+
+#: includes/class-and-order-wp-ajax-cart.php:369
+msgid "A panel a jobb oldali pozícióknál jobbról, a bal oldaliaknál balról csúszik be."
+msgstr "Panoul glisează din dreapta pentru pozițiile din dreapta și din stânga pentru cele din stânga."
+
+#: includes/class-and-order-wp-ajax-cart.php:395
+msgid "A termék nem található."
+msgstr "Produsul nu a fost găsit."
+
+#. translators: %s: a bővítmény neve, félkövéren
+#: includes/class-and-order-wp.php:203
+msgid "A terméket nem sikerült a kosárba tenni."
+msgstr "Produsul nu a putut fi adăugat în coș."
+
+#: includes/class-and-order-wp-admin.php:386
+msgid "A(z) %s kizárólag WooCommerce-re épül. Kérjük, telepítsd és aktiváld a WooCommerce bővítményt."
+msgstr "%s este construit exclusiv pe WooCommerce. Te rugăm să instalezi și să activezi modulul WooCommerce."
+
+#: includes/class-and-order-wp-floating-cart.php:239
+msgid "AJAX „Kosárba teszem” a terméklistákon"
+msgstr "AJAX „Adaugă în coș” în listele de produse"
+
+#: includes/class-and-order-wp-admin.php:547
+msgid "Adó (ÁFA)"
+msgstr "Taxă (TVA)"
+
+#: includes/class-and-order-wp-product-data.php:291
+msgid "Adószámítás"
+msgstr "Calcul taxe"
+
+#: includes/class-and-order-wp-install.php:67
+msgid "Ajánlatunk"
+msgstr "Recomandarea noastră"
+
+#: includes/class-and-order-wp-product-data.php:97 includes/class-and-order-wp-product-data.php:258 includes/class-and-order-wp-product-data.php:314 includes/class-and-order-wp-product-data.php:342
+msgid "Allergén jelölés"
+msgstr "Marcaj alergeni"
+
+#. translators: %s: allergének felsorolása
+#: includes/class-and-order-wp-product-data.php:197
+msgid "Allergének"
+msgstr "Alergeni"
+
+#: includes/class-and-order-wp-admin.php:68 includes/class-and-order-wp-admin.php:69 includes/class-and-order-wp-admin.php:253
+msgid "Allergének: %s"
+msgstr "Alergeni: %s"
+
+#: includes/class-and-order-wp-orders.php:30
+msgid "And Order WP"
+msgstr "And Order WP"
+
+#: includes/class-and-order-wp-admin.php:314
+msgid "And Order WP - Konyhai összegzés"
+msgstr "And Order WP – Rezumat bucătărie"
+
+#: includes/class-and-order-wp-orders.php:113
+msgid "And Order WP beállítások"
+msgstr "Setări And Order WP"
+
+#: includes/class-and-order-wp-admin.php:415
+msgid "And Order WP konyhai infó"
+msgstr "Informații bucătărie And Order WP"
+
+#: includes/class-and-order-wp-admin.php:521
+msgid "Az elkészítési idő, csípősség és allergének megjelennek a termékoldalon, a listákban pedig a kiemelt ajánlat jelölés."
+msgstr "Timpul de preparare, iuțeala și alergenii apar pe pagina produsului, iar eticheta de recomandare în liste."
+
+#: includes/class-and-order-wp-install.php:52
+msgid "Az éttermi attribútumok és alapértelmezett értékeik naprakészek."
+msgstr "Atributele de restaurant și valorile implicite sunt actualizate."
+
+#: includes/class-and-order-wp-install.php:60
+msgid "BBQ"
+msgstr "BBQ"
+
+#: includes/class-and-order-wp-admin.php:443
+msgid "Bacon"
+msgstr "Bacon"
+
+#: includes/class-and-order-wp-admin.php:441
+msgid "Bal alsó sarok"
+msgstr "Colțul din stânga jos"
+
+#: includes/class-and-order-wp-orders.php:73
+msgid "Bal felső sarok"
+msgstr "Colțul din stânga sus"
+
+#: includes/class-and-order-wp-admin.php:387
+msgid "Becsült elkészítés:"
+msgstr "Preparare estimată:"
+
+#: includes/class-and-order-wp-admin.php:435
+msgid "Bekapcsolja a WooCommerce AJAX-os kosárba tételét az áruház főoldalán és a kategórialistákon, betölti a szükséges szkripteket, és a hiányzó gombosztályokat is pótolja."
+msgstr "Activează adăugarea în coș prin AJAX pe pagina magazinului și în listele de categorii, încarcă scripturile necesare și completează clasele lipsă ale butoanelor."
+
+#: includes/class-and-order-wp-admin.php:436
+msgid "Bevásárló kocsi"
+msgstr "Cărucior de cumpărături"
+
+#: includes/class-and-order-wp-admin.php:437
+msgid "Bevásárló szatyor"
+msgstr "Sacoșă de cumpărături"
+
+#: includes/class-and-order-wp-admin.php:88 includes/class-and-order-wp-admin.php:89 includes/class-and-order-wp-admin.php:116 includes/class-and-order-wp-admin.php:257
+msgid "Bevásárló troli"
+msgstr "Cărucior cu coș"
+
+#: includes/class-and-order-wp-admin.php:339
+msgid "Beállítások"
+msgstr "Setări"
+
+#: includes/class-and-order-wp-admin.php:393
+msgid "Beállítások mentése"
+msgstr "Salvează setările"
+
+#: includes/class-and-order-wp-install.php:32
+msgid "Blokk termékgombok klasszikus AJAX módban"
+msgstr "Butoanele de produs din blocuri în mod AJAX clasic"
+
+#: includes/class-and-order-wp-install.php:51
+msgid "Családi"
+msgstr "Familie"
+
+#: includes/class-and-order-wp-product-data.php:89 includes/class-and-order-wp-product-data.php:254
+msgid "Csípős chili"
+msgstr "Chili iute"
+
+#: includes/class-and-order-wp-admin.php:455
+msgid "Csípősség"
+msgstr "Iuțeală"
+
+#: includes/class-and-order-wp-admin.php:471
+msgid "Egy lebegő gomb a képernyő választott sarkában, ami animációval nyitja ki a kosárpanelt. Minden művelet közvetlenül a WooCommerce kosárral kommunikál."
+msgstr "Un buton flotant în colțul ales al ecranului, care deschide panoul coșului cu o animație. Fiecare acțiune comunică direct cu coșul WooCommerce."
+
+#. translators: %s: elkészítési idő percben
+#: includes/class-and-order-wp-product-data.php:250
+msgid "Elhelyezkedés"
+msgstr "Poziție"
+
+#: includes/class-and-order-wp-product-data.php:80
+msgid "Elkészítési idő"
+msgstr "Timp de preparare"
+
+#: includes/class-and-order-wp-product-data.php:44
+msgid "Elkészítési idő (perc)"
+msgstr "Timp de preparare (minute)"
+
+#: includes/class-and-order-wp-product-data.php:46
+msgid "Enyhe"
+msgstr "Ușor iute"
+
+#: includes/class-and-order-wp-install.php:59
+msgid "Erős"
+msgstr "Foarte iute"
+
+#: includes/class-and-order-wp-admin.php:378
+msgid "Extra sajt"
+msgstr "Brânză extra"
+
+#: includes/class-and-order-wp-admin.php:266
+msgid "Ezek a kapcsolók a WooCommerce natív működését igazítják ki, hogy a terméklistákon megbízhatóan működjön az AJAX-os kosárba tétel."
+msgstr "Aceste opțiuni ajustează comportamentul nativ al WooCommerce, astfel încât adăugarea în coș prin AJAX să funcționeze fiabil în listele de produse."
+
+#: includes/class-and-order-wp-install.php:57
+msgid "Feldolgozás alatt"
+msgstr "În procesare"
+
+#: includes/class-and-order-wp-orders.php:62
+msgid "Feltét"
+msgstr "Topping"
+
+#: includes/class-and-order-wp-install.php:50
+msgid "Fizetés:"
+msgstr "Plată:"
+
+#: includes/class-and-order-wp-install.php:42
+msgid "Fokhagymás"
+msgstr "Cu usturoi"
+
+#: includes/class-and-order-wp-install.php:69
+msgid "Friss saláta"
+msgstr "Salată proaspătă"
+
+#: includes/class-and-order-wp-admin.php:467
+msgid "Glutén"
+msgstr "Gluten"
+
+#: includes/class-and-order-wp-admin.php:469
+msgid "Gomb formája"
+msgstr "Forma butonului"
+
+#: includes/class-and-order-wp-admin.php:408
+msgid "Gomb színe"
+msgstr "Culoarea butonului"
+
+#: includes/class-and-order-wp-admin.php:254
+msgid "Gondoskodik róla, hogy a wc-cart-fragments szkript betöltődjön. Enélkül a kosár tartalma nem frissül újratöltés nélkül (gyakori gyorsítótár-optimalizálási mellékhatás)."
+msgstr "Se asigură că scriptul wc-cart-fragments este încărcat. Fără el, conținutul coșului nu se actualizează fără reîncărcare (efect secundar frecvent al optimizării cache-ului)."
+
+#: includes/class-and-order-wp-admin.php:532
+msgid "Gyors menüépítés, képes kategóriák, választható variációk, lebegő kosár és konyhai rendelési áttekintés egy modern admin felületen."
+msgstr "Construirea rapidă a meniului, categorii cu imagini, variații selectabile, coș flotant și o privire de ansamblu asupra comenzilor pentru bucătărie, într-o interfață de administrare modernă."
+
+#: includes/class-and-order-wp-admin.php:537
+msgid "HPOS (nagy teljesítményű rendeléstárolás)"
+msgstr "HPOS (stocare de comenzi de înaltă performanță)"
+
+#: includes/class-and-order-wp-admin.php:464
+msgid "HPOS kompatibilitás deklarálva"
+msgstr "Compatibilitate HPOS declarată"
+
+#: includes/class-and-order-wp-install.php:74
+msgid "Ha kikapcsolod, a frontenden semmilyen jelölés és eszközfájl nem töltődik be."
+msgstr "Dacă dezactivezi, în site nu se încarcă niciun marcaj și niciun fișier de resurse."
+
+#: includes/class-and-order-wp-install.php:38
+msgid "Hal"
+msgstr "Pește"
+
+#: includes/class-and-order-wp-admin.php:582
+msgid "Hasábburgonya"
+msgstr "Cartofi prăjiți"
+
+#: includes/class-and-order-wp-admin.php:468
+msgid "Hiányzó attribútumok pótlása"
+msgstr "Creează atributele lipsă"
+
+#: includes/class-and-order-wp-admin.php:470
+msgid "Ikon"
+msgstr "Pictogramă"
+
+#: includes/class-and-order-wp-install.php:62
+msgid "Ikon színe"
+msgstr "Culoarea pictogramei"
+
+#: includes/class-and-order-wp-admin.php:444
+msgid "Jalapeño"
+msgstr "Jalapeño"
+
+#: includes/class-and-order-wp-admin.php:442
+msgid "Jobb alsó sarok"
+msgstr "Colțul din dreapta jos"
+
+#: includes/class-and-order-wp-admin.php:268
+msgid "Jobb felső sarok"
+msgstr "Colțul din dreapta sus"
+
+#: includes/class-and-order-wp-admin.php:258
+msgid "Kategóriák"
+msgstr "Categorii"
+
+#: includes/class-and-order-wp-floating-cart.php:232
+msgid "Kategóriák kezelése"
+msgstr "Gestionează categoriile"
+
+#: includes/class-and-order-wp-admin.php:430
+msgid "Kedvezmény"
+msgstr "Reducere"
+
+#: includes/class-and-order-wp-install.php:48
+msgid "Kerek"
+msgstr "Rotund"
+
+#: includes/class-and-order-wp-admin.php:291
+msgid "Ketchup"
+msgstr "Ketchup"
+
+#: includes/class-and-order-wp-install.php:29
+msgid "Ki-be kapcsolható lebegő kosárgomb testreszabható formával, ikonnal, színnel és pozícióval."
+msgstr "Un buton flotant de coș care poate fi activat sau dezactivat, cu formă, pictogramă, culoare și poziție personalizabile."
+
+#: includes/class-and-order-wp-admin.php:285
+msgid "Kicsi"
+msgstr "Mică"
+
+#: includes/class-and-order-wp-floating-cart.php:173
+msgid "Konyhai rendelésfókusz"
+msgstr "Focus pe comenzi pentru bucătărie"
+
+#: includes/class-and-order-wp-floating-cart.php:169
+msgid "Kosarad"
+msgstr "Coșul tău"
+
+#: includes/class-and-order-wp-floating-cart.php:88 includes/class-and-order-wp-floating-cart.php:174
+msgid "Kosár"
+msgstr "Coș"
+
+#: includes/class-and-order-wp-floating-cart.php:87 includes/class-and-order-wp-floating-cart.php:159
+msgid "Kosár bezárása"
+msgstr "Închide coșul"
+
+#: includes/class-and-order-wp-floating-cart.php:252
+msgid "Kosár megnyitása"
+msgstr "Deschide coșul"
+
+#: includes/class-and-order-wp-admin.php:472
+msgid "Kosár megtekintése"
+msgstr "Vezi coșul"
+
+#: includes/class-and-order-wp-admin.php:407
+msgid "Kosár tartalmának elrendezése"
+msgstr "Aranjarea conținutului coșului"
+
+#: includes/class-and-order-wp-ajax-cart.php:276
+msgid "Kosár-fragmentek kényszerítése"
+msgstr "Forțează fragmentele de coș"
+
+#: includes/class-and-order-wp-admin.php:275
+msgid "Kosárba teszem"
+msgstr "Adaugă în coș"
+
+#: includes/class-and-order-wp-install.php:36
+msgid "Képes menü kategóriák"
+msgstr "Categorii de meniu cu imagini"
+
+#: includes/class-and-order-wp-install.php:30 includes/class-and-order-wp-product-data.php:45
+msgid "Köret"
+msgstr "Garnitură"
+
+#: includes/class-and-order-wp-admin.php:36 includes/class-and-order-wp-admin.php:290 includes/class-and-order-wp-admin.php:454
+msgid "Közepes"
+msgstr "Medie"
+
+#: includes/class-and-order-wp-admin.php:463
+msgid "Lebegő kosár"
+msgstr "Coș flotant"
+
+#: includes/class-and-order-wp-floating-cart.php:448
+msgid "Lebegő kosár bekapcsolása"
+msgstr "Activează coșul flotant"
+
+#: includes/class-and-order-wp-install.php:63
+msgid "Lejárt a munkamenet. Kérjük, próbáld újra."
+msgstr "Sesiunea a expirat. Te rugăm să încerci din nou."
+
+#: includes/class-and-order-wp-admin.php:265
+msgid "Lilahagyma"
+msgstr "Ceapă roșie"
+
+#: includes/class-and-order-wp-install.php:49
+msgid "Mai rendelések"
+msgstr "Comenzi azi"
+
+#: includes/class-and-order-wp-orders.php:66
+msgid "Majonéz"
+msgstr "Maioneză"
+
+#: includes/class-and-order-wp-admin.php:766
+msgid "Megjegyzés:"
+msgstr "Notă:"
+
+#: includes/class-and-order-wp-floating-cart.php:309
+msgid "Megnyitás"
+msgstr "Deschide"
+
+#: includes/class-and-order-wp-floating-cart.php:310
+msgid "Mennyiség"
+msgstr "Cantitate"
+
+#: includes/class-and-order-wp-floating-cart.php:312
+msgid "Mennyiség csökkentése"
+msgstr "Scade cantitatea"
+
+#: includes/class-and-order-wp-admin.php:96
+msgid "Mennyiség növelése"
+msgstr "Crește cantitatea"
+
+#: includes/class-and-order-wp-admin.php:267
+msgid "Menü kategóriák"
+msgstr "Categorii de meniu"
+
+#: includes/class-and-order-wp-install.php:72
+msgid "Menüelemek"
+msgstr "Articole din meniu"
+
+#: includes/class-and-order-wp-install.php:76
+msgid "Mogyoró"
+msgstr "Arahide"
+
+#: includes/class-and-order-wp-install.php:27
+msgid "Mustár"
+msgstr "Muștar"
+
+#: includes/class-and-order-wp-admin.php:281
+msgid "Méret"
+msgstr "Mărime"
+
+#: includes/class-and-order-wp-install.php:31
+msgid "Méret, köret, szósz, feltét és allergén jelölések WooCommerce attribútumokkal és variációkkal."
+msgstr "Mărime, garnitură, sos, topping și marcaje de alergeni cu atribute și variații WooCommerce."
+
+#: includes/class-and-order-wp-product-data.php:43
+msgid "Nagy"
+msgstr "Mare"
+
+#: includes/class-and-order-wp-orders.php:67
+msgid "Nem csípős"
+msgstr "Deloc iute"
+
+#: includes/class-and-order-wp-admin.php:152
+msgid "Nincs"
+msgstr "Niciuna"
+
+#: includes/class-and-order-wp-admin.php:241 includes/class-and-order-wp-admin.php:307
+msgid "Nincs jogosultságod a művelethez."
+msgstr "Nu ai permisiunea pentru această acțiune."
+
+#: includes/class-and-order-wp-orders.php:63
+msgid "Nincs jogosultságod az oldal megtekintéséhez."
+msgstr "Nu ai permisiunea de a vedea această pagină."
+
+#: includes/class-and-order-wp-orders.php:115
+msgid "Nincs megadva"
+msgstr "Nespecificat"
+
+#: includes/class-and-order-wp-admin.php:431
+msgid "Nincs megjegyzés"
+msgstr "Fără notă"
+
+#: includes/class-and-order-wp-admin.php:449
+msgid "Négyzetes"
+msgstr "Pătrat"
+
+#: includes/class-and-order-wp-install.php:41
+msgid "Négyzetes rács (termékfotóval)"
+msgstr "Grilă pătrată (cu fotografia produsului)"
+
+#: includes/class-and-order-wp-admin.php:99
+msgid "Párolt zöldség"
+msgstr "Legume la abur"
+
+#: includes/class-and-order-wp-orders.php:114
+msgid "Rendelések"
+msgstr "Comenzi"
+
+#: includes/class-and-order-wp-admin.php:286
+msgid "Rendelési megjegyzés:"
+msgstr "Notă la comandă:"
+
+#: includes/class-and-order-wp-admin.php:37 includes/class-and-order-wp-admin.php:564
+msgid "Rendelési megjegyzések, fizetés, státusz és tételösszetevők gyors admin áttekintése."
+msgstr "O privire rapidă din administrare asupra notelor de comandă, plății, stării și detaliilor produselor."
+
+#: includes/class-and-order-wp-install.php:40
+msgid "Rendszerállapot"
+msgstr "Stare sistem"
+
+#: includes/class-and-order-wp-floating-cart.php:226
+msgid "Rizs"
+msgstr "Orez"
+
+#: includes/class-and-order-wp-install.php:39
+msgid "Részösszeg"
+msgstr "Subtotal"
+
+#: includes/class-and-order-wp-install.php:73
+msgid "Steak burgonya"
+msgstr "Cartofi wedges"
+
+#: includes/class-and-order-wp-install.php:46
+msgid "Szója"
+msgstr "Soia"
+
+#: includes/class-and-order-wp-install.php:53
+msgid "Szósz"
+msgstr "Sos"
+
+#: includes/class-and-order-wp-install.php:70
+msgid "Tartár"
+msgstr "Sos tartar"
+
+#: includes/class-and-order-wp-install.php:71
+msgid "Tej"
+msgstr "Lapte"
+
+#: includes/class-and-order-wp-floating-cart.php:251
+msgid "Tojás"
+msgstr "Ou"
+
+#: includes/class-and-order-wp-floating-cart.php:317
+msgid "Tovább a pénztárhoz"
+msgstr "Finalizează comanda"
+
+#: includes/class-and-order-wp-admin.php:448
+msgid "Tétel eltávolítása"
+msgstr "Elimină produsul"
+
+#: includes/class-and-order-wp-admin.php:477
+msgid "Tételes lista (csak szöveg és ár)"
+msgstr "Listă detaliată (doar text și preț)"
+
+#: includes/class-and-order-wp-install.php:61
+msgid "Tételszám buborék a gombon"
+msgstr "Bulină cu numărul de produse pe buton"
+
+#: includes/class-and-order-wp-admin.php:98
+msgid "Tükörtojás"
+msgstr "Ou ochi"
+
+#: includes/class-and-order-wp-product-data.php:98
+msgid "Variációk"
+msgstr "Variații"
+
+#: includes/class-and-order-wp-admin.php:280
+msgid "Vesszővel elválasztva, pl.: glutén, tej, tojás, mogyoró"
+msgstr "Separate prin virgulă, de ex.: gluten, lapte, ou, arahide"
+
+#: includes/class-and-order-wp-floating-cart.php:217 includes/class-and-order-wp-floating-cart.php:253
+msgid "Választható variációk"
+msgstr "Variații selectabile"
+
+#: includes/class-and-order-wp-floating-cart.php:245
+msgid "Vásárlás folytatása"
+msgstr "Continuă cumpărăturile"
+
+#: includes/class-and-order-wp-admin.php:542
+msgid "Végösszeg"
+msgstr "Total"
+
+#: includes/class-and-order-wp-admin.php:276
+msgid "WooCommerce AJAX kosárba tétel"
+msgstr "Adăugare în coș prin AJAX WooCommerce"
+
+#: includes/class-and-order-wp-admin.php:527
+msgid "WooCommerce termékkategóriákra épül, kategóriaképpel és rendezhető menüstruktúrával."
+msgstr "Se bazează pe categoriile de produse WooCommerce, cu imagine de categorie și structură de meniu sortabilă."
+
+#: includes/class-and-order-wp-admin.php:252
+msgid "WooCommerce verzió"
+msgstr "Versiune WooCommerce"
+
+#: includes/class-and-order-wp-install.php:75
+msgid "WooCommerce éttermi rendeléskezelő"
+msgstr "Manager de comenzi pentru restaurante WooCommerce"
+
+#: includes/class-and-order-wp-admin.php:533 includes/class-and-order-wp-admin.php:543 includes/class-and-order-wp-admin.php:548
+msgid "Zeller"
+msgstr "Țelină"
+
+#: includes/class-and-order-wp-admin.php:538
+msgid "bekapcsolva"
+msgstr "activat"
+
+#: includes/class-and-order-wp-admin.php:528
+msgid "igen"
+msgstr "da"
+
+#. translators: %d: percben megadott elkészítési idő
+#: includes/class-and-order-wp-orders.php:76
+msgid "ismeretlen"
+msgstr "necunoscută"
+
+#. translators: %s: elkészítési idő percben
+#: includes/class-and-order-wp-product-data.php:250
+msgid "kb. %d perc"
+msgstr "aprox. %d min"
+
+#: includes/class-and-order-wp-admin.php:543 includes/class-and-order-wp-admin.php:548
+msgid "kb. %s perc"
+msgstr "aprox. %s min"
+
+#: includes/class-and-order-wp-admin.php:533
+msgid "kikapcsolva"
+msgstr "dezactivat"
+
+#: includes/class-and-order-wp-admin.php:538
+msgid "kikapcsolva (klasszikus tárolás)"
+msgstr "dezactivat (stocare clasică)"
+
+#: includes/class-and-order-wp-orders.php:58
+msgid "nem"
+msgstr "nu"
+
+#: includes/class-and-order-wp-admin.php:35
+msgid "Állapot:"
+msgstr "Stare:"
+
+#: includes/class-and-order-wp-admin.php:377
+msgid "Általános"
+msgstr "General"
+
+#: includes/class-and-order-wp-admin.php:79 includes/class-and-order-wp-admin.php:80
+msgid "Áruházi viselkedés"
+msgstr "Comportamentul magazinului"
+
+#: includes/class-and-order-wp-admin.php:486
+msgid "Áttekintés"
+msgstr "Prezentare generală"
+
+#: includes/class-and-order-wp-admin.php:97
+msgid "Élő előnézet"
+msgstr "Previzualizare live"
+
+#: includes/class-and-order-wp-product-data.php:62 includes/class-and-order-wp-product-data.php:162 includes/class-and-order-wp-product-data.php:167
+msgid "Ételek és italok"
+msgstr "Mâncare și băuturi"
+
+#: includes/class-and-order-wp-product-data.php:106
+msgid "Éttermi adatok"
+msgstr "Date de restaurant"
+
+#: includes/class-and-order-wp-admin.php:552
+msgid "Éttermi ajánlatként kiemelve"
+msgstr "Evidențiat ca recomandare a restaurantului"
+
+#: includes/class-and-order-wp-admin.php:414
+msgid "Éttermi attribútumok"
+msgstr "Atribute de restaurant"
+
+#: includes/class-and-order-wp-admin.php:256
+msgid "Éttermi termékadatok megjelenítése a frontenden"
+msgstr "Afișează datele de restaurant ale produsului în site"
+
+#: includes/class-and-order-wp-admin.php:400
+msgid "Új étel felvétele"
+msgstr "Adaugă un preparat nou"
+
+#: includes/class-and-order-wp-product-data.php:201
+msgid "Üres kosár „Browse store” linkjének javítása"
+msgstr "Corectează linkul „Browse store” din coșul gol"
+
+msgid "★ Kiemelt ajánlat"
+msgstr "★ Recomandare"

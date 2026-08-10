@@ -1,0 +1,676 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: And Order WP 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/galandras12/and-Older-WP/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sk_SK\n"
+"Language-Team: Slovenčina\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: and-order-wp\n"
+
+#. translators: %s: elkészítési idő percben
+#: includes/class-and-order-wp-product-data.php:188
+msgid "%1$d / %2$d létrehozva"
+msgstr "%1$d / %2$d vytvorených"
+
+#: includes/class-and-order-wp-admin.php:401
+msgid "%s perc"
+msgstr "%s min"
+
+#: includes/class-and-order-wp-admin.php:394
+msgid "A WooCommerce a Kosár oldal tartalmába beégeti a boltoldal akkori URL-jét. Ha később megváltoztatod a boltoldal állandó hivatkozását, a gomb a régi /shop útvonalra mutat. Ez a kapcsoló futásidőben a tényleges boltoldalra irányítja."
+msgstr "WooCommerce natvrdo zapíše vtedajšiu URL adresu stránky obchodu do obsahu stránky Košík. Ak neskôr zmeníš trvalý odkaz stránky obchodu, tlačidlo naďalej smeruje na starú cestu /shop. Táto voľba ho počas behu presmeruje na skutočnú stránku obchodu."
+
+#: includes/class-and-order-wp-admin.php:487
+msgid "A WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) az Interactivity API-ra és a Store API-ra épül. Ha ezek bármelyike nem töltődik be az oldaladon, a gomb kattintásra egyszerűen nem csinál semmit. Ez a kapcsoló a blokk gombjait a bevált klasszikus AJAX útvonalra állítja át."
+msgstr "Blok WooCommerce „Tlačidlo produktu“ (Kolekcia produktov / Všetky produkty) stavia na Interactivity API a Store API. Ak sa niektoré z nich na tvojej stránke nenačíta, tlačidlo po kliknutí jednoducho neurobí nič. Táto voľba prepne tlačidlá bloku na osvedčenú klasickú cestu AJAX."
+
+#: includes/class-and-order-wp-floating-cart.php:216
+msgid "A beállítások azonnal frissülnek. A mentés után ugyanígy jelenik meg a frontenden."
+msgstr "Nastavenia sa aktualizujú okamžite. Po uložení sa to takto zobrazí aj na stránke."
+
+#: includes/class-and-order-wp-ajax-cart.php:353 includes/class-and-order-wp-floating-cart.php:382 includes/class-and-order-wp-floating-cart.php:436
+msgid "A kosarad még üres."
+msgstr "Tvoj košík je zatiaľ prázdny."
+
+#: includes/class-and-order-wp-admin.php:478
+msgid "A kosár nem érhető el."
+msgstr "Košík nie je dostupný."
+
+#: includes/class-and-order-wp-floating-cart.php:400 includes/class-and-order-wp-floating-cart.php:421
+msgid "A kosárban lévő tételek darabszámát mutatja a gomb sarkában."
+msgstr "Zobrazí počet položiek v košíku v rohu tlačidla."
+
+#: includes/class-and-order-wp-floating-cart.php:89
+msgid "A kosártétel nem található."
+msgstr "Položka košíka sa nenašla."
+
+#: includes/class-and-order-wp-admin.php:471
+msgid "A művelet nem sikerült. Kérjük, próbáld újra."
+msgstr "Operácia zlyhala. Skús to znova."
+
+#: includes/class-and-order-wp-ajax-cart.php:369
+msgid "A panel a jobb oldali pozícióknál jobbról, a bal oldaliaknál balról csúszik be."
+msgstr "Panel sa vysunie sprava pri pravých pozíciách a zľava pri ľavých."
+
+#: includes/class-and-order-wp-ajax-cart.php:395
+msgid "A termék nem található."
+msgstr "Produkt sa nenašiel."
+
+#. translators: %s: a bővítmény neve, félkövéren
+#: includes/class-and-order-wp.php:203
+msgid "A terméket nem sikerült a kosárba tenni."
+msgstr "Produkt sa nepodarilo pridať do košíka."
+
+#: includes/class-and-order-wp-admin.php:386
+msgid "A(z) %s kizárólag WooCommerce-re épül. Kérjük, telepítsd és aktiváld a WooCommerce bővítményt."
+msgstr "%s je postavený výhradne na WooCommerce. Nainštaluj a aktivuj doplnok WooCommerce."
+
+#: includes/class-and-order-wp-floating-cart.php:239
+msgid "AJAX „Kosárba teszem” a terméklistákon"
+msgstr "AJAX „Pridať do košíka“ v zoznamoch produktov"
+
+#: includes/class-and-order-wp-admin.php:547
+msgid "Adó (ÁFA)"
+msgstr "Daň (DPH)"
+
+#: includes/class-and-order-wp-product-data.php:291
+msgid "Adószámítás"
+msgstr "Výpočet dane"
+
+#: includes/class-and-order-wp-install.php:67
+msgid "Ajánlatunk"
+msgstr "Naša ponuka"
+
+#: includes/class-and-order-wp-product-data.php:97 includes/class-and-order-wp-product-data.php:258 includes/class-and-order-wp-product-data.php:314 includes/class-and-order-wp-product-data.php:342
+msgid "Allergén jelölés"
+msgstr "Označenie alergénov"
+
+#. translators: %s: allergének felsorolása
+#: includes/class-and-order-wp-product-data.php:197
+msgid "Allergének"
+msgstr "Alergény"
+
+#: includes/class-and-order-wp-admin.php:68 includes/class-and-order-wp-admin.php:69 includes/class-and-order-wp-admin.php:253
+msgid "Allergének: %s"
+msgstr "Alergény: %s"
+
+#: includes/class-and-order-wp-orders.php:30
+msgid "And Order WP"
+msgstr "And Order WP"
+
+#: includes/class-and-order-wp-admin.php:314
+msgid "And Order WP - Konyhai összegzés"
+msgstr "And Order WP – Kuchynský súhrn"
+
+#: includes/class-and-order-wp-orders.php:113
+msgid "And Order WP beállítások"
+msgstr "Nastavenia And Order WP"
+
+#: includes/class-and-order-wp-admin.php:415
+msgid "And Order WP konyhai infó"
+msgstr "Kuchynské info And Order WP"
+
+#: includes/class-and-order-wp-admin.php:521
+msgid "Az elkészítési idő, csípősség és allergének megjelennek a termékoldalon, a listákban pedig a kiemelt ajánlat jelölés."
+msgstr "Čas prípravy, pálivosť a alergény sa zobrazia na stránke produktu, v zoznamoch sa zobrazí označenie odporúčania."
+
+#: includes/class-and-order-wp-install.php:52
+msgid "Az éttermi attribútumok és alapértelmezett értékeik naprakészek."
+msgstr "Reštauračné atribúty a ich predvolené hodnoty sú aktuálne."
+
+#: includes/class-and-order-wp-install.php:60
+msgid "BBQ"
+msgstr "BBQ"
+
+#: includes/class-and-order-wp-admin.php:443
+msgid "Bacon"
+msgstr "Slanina"
+
+#: includes/class-and-order-wp-admin.php:441
+msgid "Bal alsó sarok"
+msgstr "Ľavý dolný roh"
+
+#: includes/class-and-order-wp-orders.php:73
+msgid "Bal felső sarok"
+msgstr "Ľavý horný roh"
+
+#: includes/class-and-order-wp-admin.php:387
+msgid "Becsült elkészítés:"
+msgstr "Odhadovaná príprava:"
+
+#: includes/class-and-order-wp-admin.php:435
+msgid "Bekapcsolja a WooCommerce AJAX-os kosárba tételét az áruház főoldalán és a kategórialistákon, betölti a szükséges szkripteket, és a hiányzó gombosztályokat is pótolja."
+msgstr "Zapne pridávanie do košíka cez AJAX na stránke obchodu a v zoznamoch kategórií, načíta potrebné skripty a doplní chýbajúce triedy tlačidiel."
+
+#: includes/class-and-order-wp-admin.php:436
+msgid "Bevásárló kocsi"
+msgstr "Nákupný vozík"
+
+#: includes/class-and-order-wp-admin.php:437
+msgid "Bevásárló szatyor"
+msgstr "Nákupná taška"
+
+#: includes/class-and-order-wp-admin.php:88 includes/class-and-order-wp-admin.php:89 includes/class-and-order-wp-admin.php:116 includes/class-and-order-wp-admin.php:257
+msgid "Bevásárló troli"
+msgstr "Vozík s košíkom"
+
+#: includes/class-and-order-wp-admin.php:339
+msgid "Beállítások"
+msgstr "Nastavenia"
+
+#: includes/class-and-order-wp-admin.php:393
+msgid "Beállítások mentése"
+msgstr "Uložiť nastavenia"
+
+#: includes/class-and-order-wp-install.php:32
+msgid "Blokk termékgombok klasszikus AJAX módban"
+msgstr "Tlačidlá produktov v blokoch v klasickom režime AJAX"
+
+#: includes/class-and-order-wp-install.php:51
+msgid "Családi"
+msgstr "Rodinná"
+
+#: includes/class-and-order-wp-product-data.php:89 includes/class-and-order-wp-product-data.php:254
+msgid "Csípős chili"
+msgstr "Pálivá chilli"
+
+#: includes/class-and-order-wp-admin.php:455
+msgid "Csípősség"
+msgstr "Pálivosť"
+
+#: includes/class-and-order-wp-admin.php:471
+msgid "Egy lebegő gomb a képernyő választott sarkában, ami animációval nyitja ki a kosárpanelt. Minden művelet közvetlenül a WooCommerce kosárral kommunikál."
+msgstr "Plávajúce tlačidlo vo zvolenom rohu obrazovky, ktoré animáciou otvorí panel košíka. Každá akcia komunikuje priamo s košíkom WooCommerce."
+
+#. translators: %s: elkészítési idő percben
+#: includes/class-and-order-wp-product-data.php:250
+msgid "Elhelyezkedés"
+msgstr "Umiestnenie"
+
+#: includes/class-and-order-wp-product-data.php:80
+msgid "Elkészítési idő"
+msgstr "Čas prípravy"
+
+#: includes/class-and-order-wp-product-data.php:44
+msgid "Elkészítési idő (perc)"
+msgstr "Čas prípravy (minúty)"
+
+#: includes/class-and-order-wp-product-data.php:46
+msgid "Enyhe"
+msgstr "Jemná"
+
+#: includes/class-and-order-wp-install.php:59
+msgid "Erős"
+msgstr "Veľmi pálivá"
+
+#: includes/class-and-order-wp-admin.php:378
+msgid "Extra sajt"
+msgstr "Syr navyše"
+
+#: includes/class-and-order-wp-admin.php:266
+msgid "Ezek a kapcsolók a WooCommerce natív működését igazítják ki, hogy a terméklistákon megbízhatóan működjön az AJAX-os kosárba tétel."
+msgstr "Tieto voľby upravujú natívne správanie WooCommerce tak, aby pridávanie do košíka cez AJAX v zoznamoch produktov fungovalo spoľahlivo."
+
+#: includes/class-and-order-wp-install.php:57
+msgid "Feldolgozás alatt"
+msgstr "Spracováva sa"
+
+#: includes/class-and-order-wp-orders.php:62
+msgid "Feltét"
+msgstr "Obloha"
+
+#: includes/class-and-order-wp-install.php:50
+msgid "Fizetés:"
+msgstr "Platba:"
+
+#: includes/class-and-order-wp-install.php:42
+msgid "Fokhagymás"
+msgstr "Cesnaková"
+
+#: includes/class-and-order-wp-install.php:69
+msgid "Friss saláta"
+msgstr "Čerstvý šalát"
+
+#: includes/class-and-order-wp-admin.php:467
+msgid "Glutén"
+msgstr "Lepok"
+
+#: includes/class-and-order-wp-admin.php:469
+msgid "Gomb formája"
+msgstr "Tvar tlačidla"
+
+#: includes/class-and-order-wp-admin.php:408
+msgid "Gomb színe"
+msgstr "Farba tlačidla"
+
+#: includes/class-and-order-wp-admin.php:254
+msgid "Gondoskodik róla, hogy a wc-cart-fragments szkript betöltődjön. Enélkül a kosár tartalma nem frissül újratöltés nélkül (gyakori gyorsítótár-optimalizálási mellékhatás)."
+msgstr "Zaistí načítanie skriptu wc-cart-fragments. Bez neho sa obsah košíka neaktualizuje bez znovunačítania (častý vedľajší účinok optimalizácie vyrovnávacej pamäte)."
+
+#: includes/class-and-order-wp-admin.php:532
+msgid "Gyors menüépítés, képes kategóriák, választható variációk, lebegő kosár és konyhai rendelési áttekintés egy modern admin felületen."
+msgstr "Rýchla tvorba menu, kategórie s obrázkami, voliteľné variácie, plávajúci košík a kuchynský prehľad objednávok v modernom administračnom rozhraní."
+
+#: includes/class-and-order-wp-admin.php:537
+msgid "HPOS (nagy teljesítményű rendeléstárolás)"
+msgstr "HPOS (vysokovýkonné ukladanie objednávok)"
+
+#: includes/class-and-order-wp-admin.php:464
+msgid "HPOS kompatibilitás deklarálva"
+msgstr "Deklarovaná kompatibilita s HPOS"
+
+#: includes/class-and-order-wp-install.php:74
+msgid "Ha kikapcsolod, a frontenden semmilyen jelölés és eszközfájl nem töltődik be."
+msgstr "Ak to vypneš, na stránke sa nenačíta žiadne značkovanie ani súbory zdrojov."
+
+#: includes/class-and-order-wp-install.php:38
+msgid "Hal"
+msgstr "Ryby"
+
+#: includes/class-and-order-wp-admin.php:582
+msgid "Hasábburgonya"
+msgstr "Hranolky"
+
+#: includes/class-and-order-wp-admin.php:468
+msgid "Hiányzó attribútumok pótlása"
+msgstr "Doplniť chýbajúce atribúty"
+
+#: includes/class-and-order-wp-admin.php:470
+msgid "Ikon"
+msgstr "Ikona"
+
+#: includes/class-and-order-wp-install.php:62
+msgid "Ikon színe"
+msgstr "Farba ikony"
+
+#: includes/class-and-order-wp-admin.php:444
+msgid "Jalapeño"
+msgstr "Jalapeño"
+
+#: includes/class-and-order-wp-admin.php:442
+msgid "Jobb alsó sarok"
+msgstr "Pravý dolný roh"
+
+#: includes/class-and-order-wp-admin.php:268
+msgid "Jobb felső sarok"
+msgstr "Pravý horný roh"
+
+#: includes/class-and-order-wp-admin.php:258
+msgid "Kategóriák"
+msgstr "Kategórie"
+
+#: includes/class-and-order-wp-floating-cart.php:232
+msgid "Kategóriák kezelése"
+msgstr "Spravovať kategórie"
+
+#: includes/class-and-order-wp-admin.php:430
+msgid "Kedvezmény"
+msgstr "Zľava"
+
+#: includes/class-and-order-wp-install.php:48
+msgid "Kerek"
+msgstr "Okrúhle"
+
+#: includes/class-and-order-wp-admin.php:291
+msgid "Ketchup"
+msgstr "Kečup"
+
+#: includes/class-and-order-wp-install.php:29
+msgid "Ki-be kapcsolható lebegő kosárgomb testreszabható formával, ikonnal, színnel és pozícióval."
+msgstr "Zapínateľné a vypínateľné plávajúce tlačidlo košíka s nastaviteľným tvarom, ikonou, farbou a pozíciou."
+
+#: includes/class-and-order-wp-admin.php:285
+msgid "Kicsi"
+msgstr "Malá"
+
+#: includes/class-and-order-wp-floating-cart.php:173
+msgid "Konyhai rendelésfókusz"
+msgstr "Kuchynský pohľad na objednávky"
+
+#: includes/class-and-order-wp-floating-cart.php:169
+msgid "Kosarad"
+msgstr "Tvoj košík"
+
+#: includes/class-and-order-wp-floating-cart.php:88 includes/class-and-order-wp-floating-cart.php:174
+msgid "Kosár"
+msgstr "Košík"
+
+#: includes/class-and-order-wp-floating-cart.php:87 includes/class-and-order-wp-floating-cart.php:159
+msgid "Kosár bezárása"
+msgstr "Zavrieť košík"
+
+#: includes/class-and-order-wp-floating-cart.php:252
+msgid "Kosár megnyitása"
+msgstr "Otvoriť košík"
+
+#: includes/class-and-order-wp-admin.php:472
+msgid "Kosár megtekintése"
+msgstr "Zobraziť košík"
+
+#: includes/class-and-order-wp-admin.php:407
+msgid "Kosár tartalmának elrendezése"
+msgstr "Rozloženie obsahu košíka"
+
+#: includes/class-and-order-wp-ajax-cart.php:276
+msgid "Kosár-fragmentek kényszerítése"
+msgstr "Vynútiť fragmenty košíka"
+
+#: includes/class-and-order-wp-admin.php:275
+msgid "Kosárba teszem"
+msgstr "Pridať do košíka"
+
+#: includes/class-and-order-wp-install.php:36
+msgid "Képes menü kategóriák"
+msgstr "Kategórie menu s obrázkami"
+
+#: includes/class-and-order-wp-install.php:30 includes/class-and-order-wp-product-data.php:45
+msgid "Köret"
+msgstr "Príloha"
+
+#: includes/class-and-order-wp-admin.php:36 includes/class-and-order-wp-admin.php:290 includes/class-and-order-wp-admin.php:454
+msgid "Közepes"
+msgstr "Stredná"
+
+#: includes/class-and-order-wp-admin.php:463
+msgid "Lebegő kosár"
+msgstr "Plávajúci košík"
+
+#: includes/class-and-order-wp-floating-cart.php:448
+msgid "Lebegő kosár bekapcsolása"
+msgstr "Zapnúť plávajúci košík"
+
+#: includes/class-and-order-wp-install.php:63
+msgid "Lejárt a munkamenet. Kérjük, próbáld újra."
+msgstr "Relácia vypršala. Skús to znova."
+
+#: includes/class-and-order-wp-admin.php:265
+msgid "Lilahagyma"
+msgstr "Červená cibuľa"
+
+#: includes/class-and-order-wp-install.php:49
+msgid "Mai rendelések"
+msgstr "Dnešné objednávky"
+
+#: includes/class-and-order-wp-orders.php:66
+msgid "Majonéz"
+msgstr "Majonéza"
+
+#: includes/class-and-order-wp-admin.php:766
+msgid "Megjegyzés:"
+msgstr "Poznámka:"
+
+#: includes/class-and-order-wp-floating-cart.php:309
+msgid "Megnyitás"
+msgstr "Otvoriť"
+
+#: includes/class-and-order-wp-floating-cart.php:310
+msgid "Mennyiség"
+msgstr "Množstvo"
+
+#: includes/class-and-order-wp-floating-cart.php:312
+msgid "Mennyiség csökkentése"
+msgstr "Znížiť množstvo"
+
+#: includes/class-and-order-wp-admin.php:96
+msgid "Mennyiség növelése"
+msgstr "Zvýšiť množstvo"
+
+#: includes/class-and-order-wp-admin.php:267
+msgid "Menü kategóriák"
+msgstr "Kategórie menu"
+
+#: includes/class-and-order-wp-install.php:72
+msgid "Menüelemek"
+msgstr "Položky menu"
+
+#: includes/class-and-order-wp-install.php:76
+msgid "Mogyoró"
+msgstr "Arašidy"
+
+#: includes/class-and-order-wp-install.php:27
+msgid "Mustár"
+msgstr "Horčica"
+
+#: includes/class-and-order-wp-admin.php:281
+msgid "Méret"
+msgstr "Veľkosť"
+
+#: includes/class-and-order-wp-install.php:31
+msgid "Méret, köret, szósz, feltét és allergén jelölések WooCommerce attribútumokkal és variációkkal."
+msgstr "Veľkosť, príloha, omáčka, obloha a označenie alergénov pomocou atribútov a variácií WooCommerce."
+
+#: includes/class-and-order-wp-product-data.php:43
+msgid "Nagy"
+msgstr "Veľká"
+
+#: includes/class-and-order-wp-orders.php:67
+msgid "Nem csípős"
+msgstr "Nepálivá"
+
+#: includes/class-and-order-wp-admin.php:152
+msgid "Nincs"
+msgstr "Žiadna"
+
+#: includes/class-and-order-wp-admin.php:241 includes/class-and-order-wp-admin.php:307
+msgid "Nincs jogosultságod a művelethez."
+msgstr "Nemáš oprávnenie na túto akciu."
+
+#: includes/class-and-order-wp-orders.php:63
+msgid "Nincs jogosultságod az oldal megtekintéséhez."
+msgstr "Nemáš oprávnenie zobraziť túto stránku."
+
+#: includes/class-and-order-wp-orders.php:115
+msgid "Nincs megadva"
+msgstr "Neuvedené"
+
+#: includes/class-and-order-wp-admin.php:431
+msgid "Nincs megjegyzés"
+msgstr "Bez poznámky"
+
+#: includes/class-and-order-wp-admin.php:449
+msgid "Négyzetes"
+msgstr "Štvorcové"
+
+#: includes/class-and-order-wp-install.php:41
+msgid "Négyzetes rács (termékfotóval)"
+msgstr "Štvorcová mriežka (s fotografiou produktu)"
+
+#: includes/class-and-order-wp-admin.php:99
+msgid "Párolt zöldség"
+msgstr "Dusená zelenina"
+
+#: includes/class-and-order-wp-orders.php:114
+msgid "Rendelések"
+msgstr "Objednávky"
+
+#: includes/class-and-order-wp-admin.php:286
+msgid "Rendelési megjegyzés:"
+msgstr "Poznámka k objednávke:"
+
+#: includes/class-and-order-wp-admin.php:37 includes/class-and-order-wp-admin.php:564
+msgid "Rendelési megjegyzések, fizetés, státusz és tételösszetevők gyors admin áttekintése."
+msgstr "Rýchly administračný prehľad poznámok k objednávke, platby, stavu a detailov položiek."
+
+#: includes/class-and-order-wp-install.php:40
+msgid "Rendszerállapot"
+msgstr "Stav systému"
+
+#: includes/class-and-order-wp-floating-cart.php:226
+msgid "Rizs"
+msgstr "Ryža"
+
+#: includes/class-and-order-wp-install.php:39
+msgid "Részösszeg"
+msgstr "Medzisúčet"
+
+#: includes/class-and-order-wp-install.php:73
+msgid "Steak burgonya"
+msgstr "Steakové zemiaky"
+
+#: includes/class-and-order-wp-install.php:46
+msgid "Szója"
+msgstr "Sója"
+
+#: includes/class-and-order-wp-install.php:53
+msgid "Szósz"
+msgstr "Omáčka"
+
+#: includes/class-and-order-wp-install.php:70
+msgid "Tartár"
+msgstr "Tatárska omáčka"
+
+#: includes/class-and-order-wp-install.php:71
+msgid "Tej"
+msgstr "Mlieko"
+
+#: includes/class-and-order-wp-floating-cart.php:251
+msgid "Tojás"
+msgstr "Vajcia"
+
+#: includes/class-and-order-wp-floating-cart.php:317
+msgid "Tovább a pénztárhoz"
+msgstr "Prejsť k pokladni"
+
+#: includes/class-and-order-wp-admin.php:448
+msgid "Tétel eltávolítása"
+msgstr "Odstrániť položku"
+
+#: includes/class-and-order-wp-admin.php:477
+msgid "Tételes lista (csak szöveg és ár)"
+msgstr "Položkový zoznam (iba text a cena)"
+
+#: includes/class-and-order-wp-install.php:61
+msgid "Tételszám buborék a gombon"
+msgstr "Bublina s počtom položiek na tlačidle"
+
+#: includes/class-and-order-wp-admin.php:98
+msgid "Tükörtojás"
+msgstr "Volské oko"
+
+#: includes/class-and-order-wp-product-data.php:98
+msgid "Variációk"
+msgstr "Variácie"
+
+#: includes/class-and-order-wp-admin.php:280
+msgid "Vesszővel elválasztva, pl.: glutén, tej, tojás, mogyoró"
+msgstr "Oddelené čiarkami, napr.: lepok, mlieko, vajcia, arašidy"
+
+#: includes/class-and-order-wp-floating-cart.php:217 includes/class-and-order-wp-floating-cart.php:253
+msgid "Választható variációk"
+msgstr "Voliteľné variácie"
+
+#: includes/class-and-order-wp-floating-cart.php:245
+msgid "Vásárlás folytatása"
+msgstr "Pokračovať v nákupe"
+
+#: includes/class-and-order-wp-admin.php:542
+msgid "Végösszeg"
+msgstr "Celkom"
+
+#: includes/class-and-order-wp-admin.php:276
+msgid "WooCommerce AJAX kosárba tétel"
+msgstr "Pridávanie do košíka cez AJAX vo WooCommerce"
+
+#: includes/class-and-order-wp-admin.php:527
+msgid "WooCommerce termékkategóriákra épül, kategóriaképpel és rendezhető menüstruktúrával."
+msgstr "Stavia na kategóriách produktov WooCommerce, s obrázkom kategórie a zoraditeľnou štruktúrou menu."
+
+#: includes/class-and-order-wp-admin.php:252
+msgid "WooCommerce verzió"
+msgstr "Verzia WooCommerce"
+
+#: includes/class-and-order-wp-install.php:75
+msgid "WooCommerce éttermi rendeléskezelő"
+msgstr "Správca reštauračných objednávok pre WooCommerce"
+
+#: includes/class-and-order-wp-admin.php:533 includes/class-and-order-wp-admin.php:543 includes/class-and-order-wp-admin.php:548
+msgid "Zeller"
+msgstr "Zeler"
+
+#: includes/class-and-order-wp-admin.php:538
+msgid "bekapcsolva"
+msgstr "zapnuté"
+
+#: includes/class-and-order-wp-admin.php:528
+msgid "igen"
+msgstr "áno"
+
+#. translators: %d: percben megadott elkészítési idő
+#: includes/class-and-order-wp-orders.php:76
+msgid "ismeretlen"
+msgstr "neznáma"
+
+#. translators: %s: elkészítési idő percben
+#: includes/class-and-order-wp-product-data.php:250
+msgid "kb. %d perc"
+msgstr "cca %d min"
+
+#: includes/class-and-order-wp-admin.php:543 includes/class-and-order-wp-admin.php:548
+msgid "kb. %s perc"
+msgstr "cca %s min"
+
+#: includes/class-and-order-wp-admin.php:533
+msgid "kikapcsolva"
+msgstr "vypnuté"
+
+#: includes/class-and-order-wp-admin.php:538
+msgid "kikapcsolva (klasszikus tárolás)"
+msgstr "vypnuté (klasické ukladanie)"
+
+#: includes/class-and-order-wp-orders.php:58
+msgid "nem"
+msgstr "nie"
+
+#: includes/class-and-order-wp-admin.php:35
+msgid "Állapot:"
+msgstr "Stav:"
+
+#: includes/class-and-order-wp-admin.php:377
+msgid "Általános"
+msgstr "Všeobecné"
+
+#: includes/class-and-order-wp-admin.php:79 includes/class-and-order-wp-admin.php:80
+msgid "Áruházi viselkedés"
+msgstr "Správanie obchodu"
+
+#: includes/class-and-order-wp-admin.php:486
+msgid "Áttekintés"
+msgstr "Prehľad"
+
+#: includes/class-and-order-wp-admin.php:97
+msgid "Élő előnézet"
+msgstr "Živý náhľad"
+
+#: includes/class-and-order-wp-product-data.php:62 includes/class-and-order-wp-product-data.php:162 includes/class-and-order-wp-product-data.php:167
+msgid "Ételek és italok"
+msgstr "Jedlá a nápoje"
+
+#: includes/class-and-order-wp-product-data.php:106
+msgid "Éttermi adatok"
+msgstr "Reštauračné údaje"
+
+#: includes/class-and-order-wp-admin.php:552
+msgid "Éttermi ajánlatként kiemelve"
+msgstr "Zvýraznené ako odporúčanie reštaurácie"
+
+#: includes/class-and-order-wp-admin.php:414
+msgid "Éttermi attribútumok"
+msgstr "Reštauračné atribúty"
+
+#: includes/class-and-order-wp-admin.php:256
+msgid "Éttermi termékadatok megjelenítése a frontenden"
+msgstr "Zobraziť reštauračné údaje produktu na stránke"
+
+#: includes/class-and-order-wp-admin.php:400
+msgid "Új étel felvétele"
+msgstr "Pridať nové jedlo"
+
+#: includes/class-and-order-wp-product-data.php:201
+msgid "Üres kosár „Browse store” linkjének javítása"
+msgstr "Opraviť odkaz „Browse store“ v prázdnom košíku"
+
+msgid "★ Kiemelt ajánlat"
+msgstr "★ Odporúčanie"

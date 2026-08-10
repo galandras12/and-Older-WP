@@ -14,30 +14,67 @@ class And_Order_WP_Install
     /**
      * Alapértelmezett éttermi attribútumok és értékeik.
      *
+     * A megnevezések a webhely nyelvén jönnek létre. A kulcsok (attribútum
+     * slugok) szándékosan változatlanok maradnak, hogy a már működő
+     * webáruházakban ne keletkezzenek párhuzamos attribútumok.
+     *
      * @return array<string,array{label:string,terms:array<int,string>}>
      */
     public static function default_attributes(): array
     {
         return array(
             'meret'    => array(
-                'label' => 'Méret',
-                'terms' => array('Kicsi', 'Közepes', 'Nagy', 'Családi'),
+                'label' => __('Méret', 'and-order-wp'),
+                'terms' => array(
+                    __('Kicsi', 'and-order-wp'),
+                    __('Közepes', 'and-order-wp'),
+                    __('Nagy', 'and-order-wp'),
+                    __('Családi', 'and-order-wp'),
+                ),
             ),
             'koret'    => array(
-                'label' => 'Köret',
-                'terms' => array('Hasábburgonya', 'Steak burgonya', 'Rizs', 'Párolt zöldség', 'Friss saláta'),
+                'label' => __('Köret', 'and-order-wp'),
+                'terms' => array(
+                    __('Hasábburgonya', 'and-order-wp'),
+                    __('Steak burgonya', 'and-order-wp'),
+                    __('Rizs', 'and-order-wp'),
+                    __('Párolt zöldség', 'and-order-wp'),
+                    __('Friss saláta', 'and-order-wp'),
+                ),
             ),
             'szosz'    => array(
-                'label' => 'Szósz',
-                'terms' => array('Ketchup', 'Majonéz', 'Fokhagymás', 'Csípős chili', 'BBQ', 'Tartár'),
+                'label' => __('Szósz', 'and-order-wp'),
+                'terms' => array(
+                    __('Ketchup', 'and-order-wp'),
+                    __('Majonéz', 'and-order-wp'),
+                    __('Fokhagymás', 'and-order-wp'),
+                    __('Csípős chili', 'and-order-wp'),
+                    __('BBQ', 'and-order-wp'),
+                    __('Tartár', 'and-order-wp'),
+                ),
             ),
             'feltet'   => array(
-                'label' => 'Feltét',
-                'terms' => array('Extra sajt', 'Bacon', 'Tükörtojás', 'Jalapeño', 'Lilahagyma'),
+                'label' => __('Feltét', 'and-order-wp'),
+                'terms' => array(
+                    __('Extra sajt', 'and-order-wp'),
+                    __('Bacon', 'and-order-wp'),
+                    __('Tükörtojás', 'and-order-wp'),
+                    __('Jalapeño', 'and-order-wp'),
+                    __('Lilahagyma', 'and-order-wp'),
+                ),
             ),
             'allergen' => array(
-                'label' => 'Allergén jelölés',
-                'terms' => array('Glutén', 'Tej', 'Tojás', 'Mogyoró', 'Szója', 'Hal', 'Zeller', 'Mustár'),
+                'label' => __('Allergén jelölés', 'and-order-wp'),
+                'terms' => array(
+                    __('Glutén', 'and-order-wp'),
+                    __('Tej', 'and-order-wp'),
+                    __('Tojás', 'and-order-wp'),
+                    __('Mogyoró', 'and-order-wp'),
+                    __('Szója', 'and-order-wp'),
+                    __('Hal', 'and-order-wp'),
+                    __('Zeller', 'and-order-wp'),
+                    __('Mustár', 'and-order-wp'),
+                ),
             ),
         );
     }

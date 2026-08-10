@@ -66,6 +66,11 @@ msgstr ""
 msgid "A terméket nem sikerült a kosárba tenni."
 msgstr ""
 
+#. translators: %s: a bővítmény neve, félkövéren
+#: includes/class-and-order-wp.php:203
+msgid "A(z) %s kizárólag WooCommerce-re épül. Kérjük, telepítsd és aktiváld a WooCommerce bővítményt."
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:386
 msgid "AJAX „Kosárba teszem” a terméklistákon"
 msgstr ""
@@ -82,6 +87,10 @@ msgstr ""
 msgid "Ajánlatunk"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:67
+msgid "Allergén jelölés"
+msgstr ""
+
 #: includes/class-and-order-wp-product-data.php:97 includes/class-and-order-wp-product-data.php:258 includes/class-and-order-wp-product-data.php:314 includes/class-and-order-wp-product-data.php:342
 msgid "Allergének"
 msgstr ""
@@ -91,7 +100,7 @@ msgstr ""
 msgid "Allergének: %s"
 msgstr ""
 
-#: includes/class-and-order-wp-admin.php:68 includes/class-and-order-wp-admin.php:69 includes/class-and-order-wp-admin.php:253 includes/class-and-order-wp.php:137
+#: includes/class-and-order-wp-admin.php:68 includes/class-and-order-wp-admin.php:69 includes/class-and-order-wp-admin.php:253
 msgid "And Order WP"
 msgstr ""
 
@@ -113,6 +122,14 @@ msgstr ""
 
 #: includes/class-and-order-wp-admin.php:521
 msgid "Az éttermi attribútumok és alapértelmezett értékeik naprakészek."
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:52
+msgid "BBQ"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:60
+msgid "Bacon"
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:443
@@ -155,6 +172,14 @@ msgstr ""
 msgid "Blokk termékgombok klasszikus AJAX módban"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:32
+msgid "Családi"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:51
+msgid "Csípős chili"
+msgstr ""
+
 #: includes/class-and-order-wp-product-data.php:89 includes/class-and-order-wp-product-data.php:254
 msgid "Csípősség"
 msgstr ""
@@ -184,6 +209,10 @@ msgstr ""
 msgid "Erős"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:59
+msgid "Extra sajt"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:378
 msgid "Ezek a kapcsolók a WooCommerce natív működését igazítják ki, hogy a terméklistákon megbízhatóan működjön az AJAX-os kosárba tétel."
 msgstr ""
@@ -192,8 +221,24 @@ msgstr ""
 msgid "Feldolgozás alatt"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:57
+msgid "Feltét"
+msgstr ""
+
 #: includes/class-and-order-wp-orders.php:62
 msgid "Fizetés:"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:50
+msgid "Fokhagymás"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:42
+msgid "Friss saláta"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:69
+msgid "Glutén"
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:467
@@ -224,6 +269,14 @@ msgstr ""
 msgid "Ha kikapcsolod, a frontenden semmilyen jelölés és eszközfájl nem töltődik be."
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:74
+msgid "Hal"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:38
+msgid "Hasábburgonya"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:582
 msgid "Hiányzó attribútumok pótlása"
 msgstr ""
@@ -234,6 +287,10 @@ msgstr ""
 
 #: includes/class-and-order-wp-admin.php:470
 msgid "Ikon színe"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:62
+msgid "Jalapeño"
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:444
@@ -260,8 +317,16 @@ msgstr ""
 msgid "Kerek"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:48
+msgid "Ketchup"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:291
 msgid "Ki-be kapcsolható lebegő kosárgomb testreszabható formával, ikonnal, színnel és pozícióval."
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:29
+msgid "Kicsi"
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:285
@@ -304,7 +369,11 @@ msgstr ""
 msgid "Képes menü kategóriák"
 msgstr ""
 
-#: includes/class-and-order-wp-product-data.php:45
+#: includes/class-and-order-wp-install.php:36
+msgid "Köret"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:30 includes/class-and-order-wp-product-data.php:45
 msgid "Közepes"
 msgstr ""
 
@@ -320,8 +389,16 @@ msgstr ""
 msgid "Lejárt a munkamenet. Kérjük, próbáld újra."
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:63
+msgid "Lilahagyma"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:265
 msgid "Mai rendelések"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:49
+msgid "Majonéz"
 msgstr ""
 
 #: includes/class-and-order-wp-orders.php:66
@@ -352,8 +429,24 @@ msgstr ""
 msgid "Menüelemek"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:72
+msgid "Mogyoró"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:76
+msgid "Mustár"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:27
+msgid "Méret"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:281
 msgid "Méret, köret, szósz, feltét és allergén jelölések WooCommerce attribútumokkal és variációkkal."
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:31
+msgid "Nagy"
 msgstr ""
 
 #: includes/class-and-order-wp-product-data.php:43
@@ -388,6 +481,10 @@ msgstr ""
 msgid "Négyzetes rács (termékfotóval)"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:41
+msgid "Párolt zöldség"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:99
 msgid "Rendelések"
 msgstr ""
@@ -404,8 +501,36 @@ msgstr ""
 msgid "Rendszerállapot"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:40
+msgid "Rizs"
+msgstr ""
+
 #: includes/class-and-order-wp-floating-cart.php:226
 msgid "Részösszeg"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:39
+msgid "Steak burgonya"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:73
+msgid "Szója"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:46
+msgid "Szósz"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:53
+msgid "Tartár"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:70
+msgid "Tej"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:71
+msgid "Tojás"
 msgstr ""
 
 #: includes/class-and-order-wp-floating-cart.php:251
@@ -422,6 +547,10 @@ msgstr ""
 
 #: includes/class-and-order-wp-admin.php:477
 msgid "Tételszám buborék a gombon"
+msgstr ""
+
+#: includes/class-and-order-wp-install.php:61
+msgid "Tükörtojás"
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:98
@@ -460,6 +589,10 @@ msgstr ""
 msgid "WooCommerce éttermi rendeléskezelő"
 msgstr ""
 
+#: includes/class-and-order-wp-install.php:75
+msgid "Zeller"
+msgstr ""
+
 #: includes/class-and-order-wp-admin.php:533 includes/class-and-order-wp-admin.php:543 includes/class-and-order-wp-admin.php:548
 msgid "bekapcsolva"
 msgstr ""
@@ -488,10 +621,6 @@ msgstr ""
 
 #: includes/class-and-order-wp-admin.php:533
 msgid "kikapcsolva (klasszikus tárolás)"
-msgstr ""
-
-#: includes/class-and-order-wp.php:138
-msgid "kizárólag WooCommerce-re épül. Kérjük, telepítsd és aktiváld a WooCommerce bővítményt."
 msgstr ""
 
 #: includes/class-and-order-wp-admin.php:538

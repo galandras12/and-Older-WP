@@ -4,7 +4,7 @@ Tags: woocommerce, restaurant, food ordering, floating cart, ajax add to cart
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,10 @@ Az And Order WP kizárólag WooCommerce-re épül, és éttermi webshopok napi m
 * Konyhai rendelésösszegzés a rendelés szerkesztő képernyőn, HPOS és klasszikus tárolás mellett egyaránt.
 * Testreszabható lebegő kosár: forma, ikon, gomb- és ikonszín, sarok, tartalom elrendezése.
 * Az áruházi listákon működő AJAX „Kosárba teszem" helyreállítása - a klasszikus sablonoknál és a blokk alapú „Termék gomb" blokknál egyaránt.
+
+= Nyelvek =
+
+A bővítmény kész fordítást tartalmaz angol, német, francia, román, szlovák és lengyel nyelvre. A nyelvi változatok (en_GB, de_AT, de_CH, fr_BE, fr_CA stb.) automatikusan az alapnyelvi fordítást kapják.
 
 = Élő bemutató =
 
@@ -57,6 +61,12 @@ Igen, az `and_order_wp_floating_cart_active` szűrővel.
 
 == Changelog ==
 
+= 1.2.0 =
+* Új: teljes fordítás angol, német, francia, román, szlovák és lengyel nyelvre (mind a 165 szöveg).
+* Új: nyelvi változatok visszavezetése az alapnyelvre (de_AT, en_GB, fr_CA stb.).
+* Új: az aktiváláskor létrejövő attribútumok és értékeik a webhely nyelvén jönnek létre.
+* Javítva: a WooCommerce hiányát jelző üzenet fordíthatatlan darabokból állt.
+
 = 1.1.3 =
 * Javítva: az 1.1.1 után a blokk termékgombokról eltűnt a „Kosárba teszem" felirat, mert a szerveroldali jelölésben a felirat spanje üres, és azt az Interactivity API töltötte fel. A plugin mostantól a data-wp-context JSON-ból menti ki és írja be a feliratot.
 
@@ -84,6 +94,9 @@ Igen, az `and_order_wp_floating_cart_active` szűrővel.
 * Első kiadás.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Teljes angol, német, francia, román, szlovák és lengyel fordítás.
 
 = 1.1.3 =
 Visszahozza a blokk termékgombok „Kosárba teszem" feliratát, ami az 1.1.1-ben eltűnt.
