@@ -31,6 +31,7 @@ class And_Order_WP_Settings
             // Általános.
             'ajax_add_to_cart'   => 'yes',
             'block_add_to_cart'  => 'yes',
+            'fix_empty_cart_link' => 'yes',
             'force_cart_fragments' => 'yes',
             'show_product_meta'  => 'yes',
 
@@ -57,6 +58,7 @@ class And_Order_WP_Settings
         return array(
             'ajax_add_to_cart'     => array('yes', 'no'),
             'block_add_to_cart'    => array('yes', 'no'),
+            'fix_empty_cart_link'  => array('yes', 'no'),
             'force_cart_fragments' => array('yes', 'no'),
             'show_product_meta'    => array('yes', 'no'),
             'fc_enabled'           => array('yes', 'no'),

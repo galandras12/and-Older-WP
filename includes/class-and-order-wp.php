@@ -43,6 +43,7 @@ class And_Order_WP
         $this->modules['product_data']  = new And_Order_WP_Product_Data();
         $this->modules['orders']        = new And_Order_WP_Orders();
         $this->modules['ajax_cart']     = new And_Order_WP_Ajax_Cart();
+        $this->modules['blocks']        = new And_Order_WP_Blocks();
         $this->modules['floating_cart'] = new And_Order_WP_Floating_Cart();
     }
 

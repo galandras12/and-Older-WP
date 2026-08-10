@@ -3,7 +3,7 @@
 **And Order WP** egy WooCommerce-re épülő WordPress plugin éttermi rendelések egyszerűsített kezeléséhez.
 
 - Készítő: AndrasG + AI
-- Verzió: 1.1.1
+- Verzió: 1.1.2
 - URL: https://github.com/galandras12/and-Older-WP
 - Licenc: GPL-2.0-or-later
 
@@ -77,6 +77,7 @@ includes/
   class-and-order-wp-product-data.php   Éttermi termékadatok (admin + frontend)
   class-and-order-wp-orders.php         Konyhai rendelésösszegző (HPOS-kompatibilis)
   class-and-order-wp-ajax-cart.php      AJAX kosárba tétel helyreállítása
+  class-and-order-wp-blocks.php         WooCommerce blokkok kijavítása
   class-and-order-wp-floating-cart.php  Lebegő kosár
 assets/css/admin.css                    Admin stílusok
 assets/css/floating-cart.css            Lebegő kosár stílusok
@@ -114,6 +115,10 @@ Az `uninstall.php` törli a plugin beállításait és az éttermi termék metaa
 A globális attribútumokat (méret, köret, szósz, feltét, allergén) **szándékosan meghagyja**, mert a meglévő termékvariációk hivatkoznak rájuk.
 
 ## Changelog
+
+### 1.1.2
+- **Javítva:** az „Üres kosár” blokk **Browse store** gombja a gyári `/shop` útvonalra mutatott a boltoldal tényleges állandó hivatkozása helyett. A WooCommerce a Kosár oldal (blokk témáknál a `cart.html` sablon) tartalmába beégeti a bolt akkori URL-jét, és később nem frissíti — a plugin most futásidőben a valódi boltoldalra irányítja. Új kapcsoló: **Üres kosár „Browse store” linkjének javítása** (alapból be).
+  Csak a beégetett, alapértelmezett bolt-útvonalat írja át, és csak akkor, ha a valódi boltoldal ettől eltér; idegen hosztra mutató és minden egyéb hivatkozás érintetlen marad.
 
 ### 1.1.1
 - **Javítva:** a WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) „Kosárba teszem” gombja nem tette kosárba a terméket. A blokk az Interactivity API-ra és a Store API-ra épül; ha ezek a script modulok nem futnak le, a gomb kattintásra semmit nem csinál, és a klasszikus `wc-add-to-cart` szkript sem veszi át, mert az szándékosan kihagyja a `wc-interactive` gombokat. A plugin mostantól `render_block` szinten a klasszikus AJAX útvonalra állítja át ezeket a gombokat. Új kapcsoló: **Blokk termékgombok klasszikus AJAX módban** (alapból be).

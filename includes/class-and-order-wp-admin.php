@@ -48,6 +48,7 @@ class And_Order_WP_Admin
         return array(
             'ajax_add_to_cart'     => 'general',
             'block_add_to_cart'    => 'general',
+            'fix_empty_cart_link'  => 'general',
             'force_cart_fragments' => 'general',
             'show_product_meta'    => 'general',
             'fc_enabled'           => 'floating-cart',
@@ -391,6 +392,13 @@ class And_Order_WP_Admin
                     $settings,
                     __('Blokk termékgombok klasszikus AJAX módban', 'and-order-wp'),
                     __('A WooCommerce „Termék gomb” blokk (Termékgyűjtemény / Minden termék) az Interactivity API-ra és a Store API-ra épül. Ha ezek bármelyike nem töltődik be az oldaladon, a gomb kattintásra egyszerűen nem csinál semmit. Ez a kapcsoló a blokk gombjait a bevált klasszikus AJAX útvonalra állítja át.', 'and-order-wp')
+                );
+
+                $this->checkbox_row(
+                    'fix_empty_cart_link',
+                    $settings,
+                    __('Üres kosár „Browse store” linkjének javítása', 'and-order-wp'),
+                    __('A WooCommerce a Kosár oldal tartalmába beégeti a boltoldal akkori URL-jét. Ha később megváltoztatod a boltoldal állandó hivatkozását, a gomb a régi /shop útvonalra mutat. Ez a kapcsoló futásidőben a tényleges boltoldalra irányítja.', 'and-order-wp')
                 );
 
                 $this->checkbox_row(

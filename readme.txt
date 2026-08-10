@@ -4,7 +4,7 @@ Tags: woocommerce, restaurant, food ordering, floating cart, ajax add to cart
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,10 @@ Igen. A plugin deklarálja a `custom_order_tables` kompatibilitást, és a konyh
 
 Két külön okról lehet szó. Klasszikus sablonoknál jellemzően a `wc-add-to-cart` szkript nem töltődik be, vagy a sablon felülírja a gombot és lemarad az `ajax_add_to_cart` osztály. Blokk témáknál a „Termék gomb" blokk az Interactivity API-ra és a Store API-ra épül; ha ezek a script modulok nem futnak le, a gomb kattintásra semmit nem csinál. A plugin Általános fülén lévő kapcsolók mindkét esetet orvosolják, és szükség esetén saját végponttal veszik át a gombok kezelését.
 
+= Az üres kosár „Browse store" gombja rossz oldalra visz. Miért? =
+
+A WooCommerce a Kosár oldal tartalmába (blokk témáknál a cart.html sablonba) beégeti a boltoldal akkori URL-jét, és később nem frissíti. Ha megváltoztatod a boltoldal állandó hivatkozását, a gomb a régi útvonalon marad. A plugin ezt futásidőben javítja; a végleges megoldás a gomb linkjének átállítása a szerkesztőben.
+
 = A blokk gomb elveszíti a saját animációját? =
 
 Igen, a „Blokk termékgombok klasszikus AJAX módban" kapcsoló bekapcsolva lecseréli a blokk „### a kosárban" animációját a klasszikus AJAX viselkedésre. A gomb felirata, az `aria-label` és a téma összes stílusosztálya változatlan marad. Ha az oldaladon a blokk natívan is jól működik, ezt a kapcsolót nyugodtan kikapcsolhatod.
@@ -52,6 +56,9 @@ Igen, a „Blokk termékgombok klasszikus AJAX módban" kapcsoló bekapcsolva le
 Igen, az `and_order_wp_floating_cart_active` szűrővel.
 
 == Changelog ==
+
+= 1.1.2 =
+* Javítva: az „Üres kosár" blokk „Browse store" gombja a gyári /shop útvonalra mutatott a boltoldal tényleges állandó hivatkozása helyett. Új kapcsoló: Üres kosár „Browse store" linkjének javítása.
 
 = 1.1.1 =
 * Javítva: a WooCommerce „Termék gomb" blokk gombja nem tette kosárba a terméket, mert az Interactivity API kezelője nem futott le, a klasszikus szkript pedig szándékosan kihagyja a wc-interactive gombokat. Új kapcsoló: Blokk termékgombok klasszikus AJAX módban.
@@ -74,6 +81,9 @@ Igen, az `and_order_wp_floating_cart_active` szűrővel.
 * Első kiadás.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Javítja az üres kosár „Browse store" gombját, ami a gyári /shop útvonalra mutatott.
 
 = 1.1.1 =
 Javítja a blokk alapú „Kosárba teszem" gombot, ami blokk témákon nem tette kosárba a terméket.
