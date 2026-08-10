@@ -7,6 +7,11 @@
 - URL: https://github.com/galandras12/and-Older-WP
 - Licenc: GPL-2.0-or-later
 
+## Élő bemutató
+
+A plugin működés közben megtekinthető egy ingyenes teszt weboldalon:
+**https://andorder.freedev.app/**
+
 ## Követelmények
 
 | | |
