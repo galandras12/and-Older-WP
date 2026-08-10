@@ -22,6 +22,10 @@ Az And Order WP kizárólag WooCommerce-re épül, és éttermi webshopok napi m
 * Testreszabható lebegő kosár: forma, ikon, gomb- és ikonszín, sarok, tartalom elrendezése.
 * Az áruházi listákon működő AJAX „Kosárba teszem" helyreállítása.
 
+= Élő bemutató =
+
+A plugin működés közben megtekinthető egy ingyenes teszt weboldalon: https://andorder.freedev.app/
+
 == Installation ==
 
 1. Töltsd fel a plugint a `/wp-content/plugins/and-order-wp` könyvtárba.
